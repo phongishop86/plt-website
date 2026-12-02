@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { UTILITIES } from "@/lib/utilities";
 
 const links = [
   { href: "/", label: "Trang chủ" },
@@ -77,6 +78,31 @@ export function MobileNav() {
               </Link>
             </li>
           ))}
+          <li className="border-b border-slate-100 py-3">
+            <p className="pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">Tiện ích</p>
+            <ul>
+              {UTILITIES.map(({ name, desc, href, icon: Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-14 items-center gap-3 active:opacity-70"
+                  >
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-bold text-primary">{name}</span>
+                      <span className="block truncate text-xs text-slate-500">{desc}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
           <li className="py-3">
             <Link
               href="/contact"

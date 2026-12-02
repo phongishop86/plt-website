@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "./ui/Button";
 import { MobileNav } from "./MobileNav";
+import { UtilitiesMenu } from "./UtilitiesMenu";
 
 export function Header() {
   return (
@@ -23,6 +24,7 @@ export function Header() {
           </Link>
           <Link href="/#dich-vu" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Hệ sinh thái CNTT</Link>
           <Link href="/#du-an" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Dự án</Link>
+          <UtilitiesMenu />
           <Link href="/contact" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Liên hệ</Link>
         </nav>
         <div className="flex items-center gap-3 md:gap-6">
