@@ -1,0 +1,16 @@
+{
+  "name": "PLT Logic – Game rèn tư duy",
+  "short_name": "PLT Logic",
+  "description": "Mini game offline rèn logic: Block Puzzle, Đoán Từ tiếng Việt. Phát triển bởi Phát Lộc Tech.",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "vi",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
