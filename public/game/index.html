@@ -466,7 +466,7 @@ svg{display:block}
   <div class="grp">Cờ – chơi cùng bạn bè</div>
   <div class="games">
     <button class="gc wide" data-go="ludo" style="--g:#ef4444"><span class="badge">Online · 2–4 người</span><div class="gi" data-icon="dice" style="grid-row:span 2"></div><h3>Cờ Cá Ngựa</h3><p>Chơi online qua mã phòng, chung một máy hoặc đấu với máy.</p></button>
-    <button class="gc wide" data-go="tiphu" style="--g:#10b981"><span class="badge">Online · 2–4 người</span><div class="gi" data-icon="tiphu" style="grid-row:span 2"></div><h3>Tỉ Phú Việt</h3><p>Mua đất khắp Việt Nam, xây nhà, thu tiền thuê. Ai sẽ là tỉ phú?</p></button>
+    <button class="gc wide" data-go="tiphu" style="--g:#10b981"><span class="badge">Online · 2–4 người</span><div class="gi" data-icon="tiphu" style="grid-row:span 2"></div><h3>Tỉ Phú Việt</h3><p>Mua đất 34 tỉnh thành mới, xây nhà, thu tiền thuê. Vừa chơi vừa học.</p></button>
     <button class="gc wide" data-go="caro" style="--g:#5b9bff"><span class="badge" id="h-caro"></span><div class="gi" data-icon="caro" style="grid-row:span 2"></div><h3>Cờ Caro</h3><p>5 quân liền là thắng. Đấu máy hoặc 2 người.</p></button>
   </div>
   <div class="grp">Logic &amp; suy luận</div>
@@ -485,7 +485,7 @@ svg{display:block}
     <button class="gc wide" data-go="word" style="--g:#22c55e"><span class="badge" id="h-wstreak"></span><div class="gi" data-icon="word" style="grid-row:span 2"></div><h3>Đoán Từ</h3><p>Từ tiếng Việt 5 chữ cái, 6 lượt. Mỗi ngày một từ mới.</p></button>
   </div>
   <button class="install" id="btnInstall">Cài vào điện thoại</button>
-  <div class="foot">Phát triển bởi <a href="https://phatloctech.vn" target="_blank" rel="noopener">Phát Lộc Tech</a> · v1.6</div>
+  <div class="foot">Phát triển bởi <a href="https://phatloctech.vn" target="_blank" rel="noopener">Phát Lộc Tech</a> · v1.7</div>
 </section>
 
 <!-- BLOCK -->
@@ -654,7 +654,7 @@ svg{display:block}
     <button class="setrow" id="setInstall" hidden><span class="si" data-icon="phone"></span><span class="st"><b>Cài vào điện thoại</b><small>Mở như ứng dụng, chơi không cần mạng</small></span></button>
     <button class="setrow danger" id="setReset"><span class="si" data-icon="trash"></span><span class="st"><b>Xoá dữ liệu chơi</b><small>Xoá kỷ lục và ván đang chơi trên máy này</small></span></button>
   </div>
-  <div class="about"><div class="logo sm"><i></i><i></i><i></i><i></i></div><b>PLT Logic</b><span>v1.6 · build 20261217-1500</span><span>Phát triển bởi <a href="https://phatloctech.vn" target="_blank" rel="noopener">Phát Lộc Tech</a></span></div>
+  <div class="about"><div class="logo sm"><i></i><i></i><i></i><i></i></div><b>PLT Logic</b><span>v1.7 · build 20261217-1530</span><span>Phát triển bởi <a href="https://phatloctech.vn" target="_blank" rel="noopener">Phát Lộc Tech</a></span></div>
 </section>
 
 <nav class="tabbar" id="tabbar">
@@ -1545,20 +1545,35 @@ const TiPhu=(()=>{
   const PC=['#ef4444','#3b82f6','#22c55e','#f59e0b'],PN=['Đỏ','Xanh','Lá','Vàng'],TYPE={human:'Người',bot:'Máy',off:'Không chơi',remote:'Online'};
   const GC={br:'#8b5a2b',lb:'#38bdf8',pk:'#ec4899',or:'#f97316',rd:'#dc2626',ye:'#eab308',gr:'#16a34a',db:'#2563eb'},HC={br:50,lb:50,pk:100,or:100,rd:150,ye:150,gr:200,db:200};
   const P_=(n,s,g,p,r)=>({k:'prop',n,s,g,p,r});
-  const T=[{k:'go',n:'Xuất phát',s:'XUẤT PHÁT'},P_('Cà Mau','Cà Mau','br',60,[2,10,30,90,160,250]),{k:'cc',n:'Khí vận',s:'Khí vận'},P_('Bạc Liêu','Bạc Liêu','br',60,[4,20,60,180,320,450]),{k:'tax',n:'Thuế thu nhập',s:'Thuế',amt:200},
-    {k:'st',n:'Ga Sài Gòn',s:'Ga S.Gòn',p:200},P_('Cần Thơ','Cần Thơ','lb',100,[6,30,90,270,400,550]),{k:'ch',n:'Cơ hội',s:'Cơ hội'},P_('Long An','Long An','lb',100,[6,30,90,270,400,550]),P_('Tiền Giang','T.Giang','lb',120,[8,40,100,300,450,600]),
-    {k:'jail',n:'Nhà tù',s:'THĂM TÙ'},P_('Vũng Tàu','V.Tàu','pk',140,[10,50,150,450,625,750]),{k:'ut',n:'Công ty Điện',s:'Điện',p:150},P_('Đồng Nai','Đ.Nai','pk',140,[10,50,150,450,625,750]),P_('Bình Dương','B.Dương','pk',160,[12,60,180,500,700,900]),
-    {k:'st',n:'Ga Nha Trang',s:'Ga N.Trang',p:200},P_('Đà Lạt','Đà Lạt','or',180,[14,70,200,550,750,950]),{k:'cc',n:'Khí vận',s:'Khí vận'},P_('Phan Thiết','P.Thiết','or',180,[14,70,200,550,750,950]),P_('Quy Nhơn','Q.Nhơn','or',200,[16,80,220,600,800,1000]),
-    {k:'park',n:'Bãi đỗ xe',s:'ĐỖ XE'},P_('Hội An','Hội An','rd',220,[18,90,250,700,875,1050]),{k:'ch',n:'Cơ hội',s:'Cơ hội'},P_('Huế','Huế','rd',220,[18,90,250,700,875,1050]),P_('Đà Nẵng','Đ.Nẵng','rd',240,[20,100,300,750,925,1100]),
-    {k:'st',n:'Ga Huế',s:'Ga Huế',p:200},P_('Vinh','Vinh','ye',260,[22,110,330,800,975,1150]),P_('Thanh Hoá','T.Hoá','ye',260,[22,110,330,800,975,1150]),{k:'ut',n:'Công ty Nước',s:'Nước',p:150},P_('Ninh Bình','N.Bình','ye',280,[24,120,360,850,1025,1200]),
-    {k:'gojail',n:'Vào tù',s:'VÀO TÙ'},P_('Hạ Long','Hạ Long','gr',300,[26,130,390,900,1100,1275]),P_('Sa Pa','Sa Pa','gr',300,[26,130,390,900,1100,1275]),{k:'cc',n:'Khí vận',s:'Khí vận'},P_('Phú Quốc','P.Quốc','gr',320,[28,150,450,1000,1200,1400]),
+  const T=[{k:'go',n:'Xuất phát',s:'XUẤT PHÁT'},P_('Cà Mau','Cà Mau','br',60,[2,10,30,90,160,250]),{k:'cc',n:'Khí vận',s:'Khí vận'},P_('Điện Biên','Điện Biên','br',60,[4,20,60,180,320,450]),{k:'tax',n:'Thuế thu nhập',s:'Thuế',amt:200},
+    {k:'st',n:'Ga Sài Gòn',s:'Ga S.Gòn',p:200},P_('Cao Bằng','Cao Bằng','lb',100,[6,30,90,270,400,550]),{k:'ch',n:'Cơ hội',s:'Cơ hội'},P_('An Giang','An Giang','lb',100,[6,30,90,270,400,550]),P_('Đắk Lắk','Đắk Lắk','lb',120,[8,40,100,300,450,600]),
+    {k:'jail',n:'Nhà tù',s:'THĂM TÙ'},P_('Lào Cai','Lào Cai','pk',140,[10,50,150,450,625,750]),{k:'ut',n:'Công ty Điện',s:'Điện',p:150},P_('Gia Lai','Gia Lai','pk',140,[10,50,150,450,625,750]),P_('Tây Ninh','Tây Ninh','pk',160,[12,60,180,500,700,900]),
+    {k:'st',n:'Ga Nha Trang',s:'Ga N.Trang',p:200},P_('Đồng Tháp','Đ.Tháp','or',180,[14,70,200,550,750,950]),{k:'cc',n:'Khí vận',s:'Khí vận'},P_('Vĩnh Long','V.Long','or',180,[14,70,200,550,750,950]),P_('Nghệ An','Nghệ An','or',200,[16,80,220,600,800,1000]),
+    {k:'park',n:'Bãi đỗ xe',s:'ĐỖ XE'},P_('Thanh Hoá','T.Hoá','rd',220,[18,90,250,700,875,1050]),{k:'ch',n:'Cơ hội',s:'Cơ hội'},P_('Ninh Bình','N.Bình','rd',220,[18,90,250,700,875,1050]),P_('Quảng Ninh','Q.Ninh','rd',240,[20,100,300,750,925,1100]),
+    {k:'st',n:'Ga Đà Nẵng',s:'Ga Đ.Nẵng',p:200},P_('Huế','Huế','ye',260,[22,110,330,800,975,1150]),P_('Khánh Hoà','K.Hoà','ye',260,[22,110,330,800,975,1150]),{k:'ut',n:'Công ty Nước',s:'Nước',p:150},P_('Lâm Đồng','L.Đồng','ye',280,[24,120,360,850,1025,1200]),
+    {k:'gojail',n:'Vào tù',s:'VÀO TÙ'},P_('Cần Thơ','Cần Thơ','gr',300,[26,130,390,900,1100,1275]),P_('Hải Phòng','H.Phòng','gr',300,[26,130,390,900,1100,1275]),{k:'cc',n:'Khí vận',s:'Khí vận'},P_('Đà Nẵng','Đ.Nẵng','gr',320,[28,150,450,1000,1200,1400]),
     {k:'st',n:'Ga Hà Nội',s:'Ga H.Nội',p:200},{k:'ch',n:'Cơ hội',s:'Cơ hội'},P_('TP. Hồ Chí Minh','TP.HCM','db',350,[35,175,500,1100,1300,1500]),{k:'tax',n:'Thuế xa xỉ',s:'Thuế',amt:100},P_('Hà Nội','Hà Nội','db',400,[50,200,600,1400,1700,2000])];
-  const CH=[{t:'Đi tới ô Xuất phát, nhận 200tr',k:'to',v:0},{t:'Bay ra thủ đô Hà Nội',k:'to',v:39},{t:'Du lịch Đà Nẵng. Đi qua Xuất phát được nhận 200tr',k:'to',v:24},{t:'Nghỉ cuối tuần ở Vũng Tàu',k:'to',v:11},
-    {t:'Đi tới nhà ga gần nhất phía trước',k:'st'},{t:'Lùi lại 3 ô',k:'back',v:3},{t:'Vào tù ngay, không đi qua Xuất phát',k:'jail'},{t:'Ngân hàng trả cổ tức 50tr',k:'get',v:50},{t:'Trúng xổ số 150tr',k:'get',v:150},
-    {t:'Phạt chạy quá tốc độ 15tr',k:'pay',v:15},{t:'Sửa sang nhà cửa: 25tr mỗi nhà, 100tr mỗi khách sạn',k:'rep',v:[25,100]},{t:'Mời cả nhóm đi ăn: trả mỗi người 50tr',k:'payall',v:50},{t:'Thẻ ra tù miễn phí (giữ lại để dùng)',k:'card'}];
-  const CC=[{t:'Ngân hàng tính nhầm có lợi cho bạn: nhận 200tr',k:'get',v:200},{t:'Viện phí 100tr',k:'pay',v:100},{t:'Hoàn thuế 20tr',k:'get',v:20},{t:'Sinh nhật bạn! Mỗi người tặng 10tr',k:'getall',v:10},
-    {t:'Bán cổ phiếu có lời: nhận 50tr',k:'get',v:50},{t:'Đóng học phí 50tr',k:'pay',v:50},{t:'Nhận thừa kế 100tr',k:'get',v:100},{t:'Vào tù ngay',k:'jail'},{t:'Về ô Xuất phát, nhận 200tr',k:'to',v:0},
-    {t:'Thẻ ra tù miễn phí (giữ lại để dùng)',k:'card'},{t:'Góp tiền sửa đường: 40tr mỗi nhà, 115tr mỗi khách sạn',k:'rep',v:[40,115]},{t:'Giải nhì cuộc thi ảnh: nhận 10tr',k:'get',v:10},{t:'Phí tư vấn 25tr',k:'pay',v:25}];
+  /* Thông tin 34 tỉnh, thành theo Nghị quyết 202/2025/QH15 (hiệu lực 01/07/2025) */
+  const INFO={1:['Bạc Liêu + Cà Mau','Mũi Cà Mau là điểm cực Nam trên đất liền Việt Nam.'],3:['Giữ nguyên','Chiến thắng Điện Biên Phủ năm 1954 "lừng lẫy năm châu, chấn động địa cầu".'],
+    6:['Giữ nguyên','Thác Bản Giốc là một trong những thác nước biên giới đẹp nhất thế giới.'],8:['Kiên Giang + An Giang','Đảo Phú Quốc nay thuộc An Giang; vùng Bảy Núi có núi Cấm linh thiêng.'],9:['Phú Yên + Đắk Lắk','Buôn Ma Thuột được gọi là thủ phủ cà phê; Gành Đá Đĩa ở Phú Yên cũ rất độc đáo.'],
+    11:['Yên Bái + Lào Cai','Đỉnh Fansipan (3.143m) – "nóc nhà Đông Dương" – và thị xã Sa Pa.'],13:['Bình Định + Gia Lai','Biển Hồ Pleiku trên cao nguyên và thành phố biển Quy Nhơn.'],14:['Long An + Tây Ninh','Núi Bà Đen được mệnh danh là "nóc nhà Nam Bộ".'],
+    16:['Tiền Giang + Đồng Tháp','Đất sen hồng, có Vườn quốc gia Tràm Chim với nhiều loài chim quý.'],18:['Bến Tre + Vĩnh Long + Trà Vinh','Bến Tre cũ nổi tiếng là xứ dừa; Trà Vinh có nhiều chùa Khmer cổ kính.'],19:['Giữ nguyên','Làng Kim Liên – quê hương Chủ tịch Hồ Chí Minh; dân ca Ví, Giặm là di sản UNESCO.'],
+    21:['Giữ nguyên','Thành nhà Hồ là Di sản văn hoá thế giới được UNESCO công nhận năm 2011.'],23:['Hà Nam + Nam Định + Ninh Bình','Quần thể Tràng An là di sản thế giới kép (văn hoá và thiên nhiên) đầu tiên của Việt Nam.'],24:['Giữ nguyên','Vịnh Hạ Long – di sản thiên nhiên thế giới với gần 2.000 hòn đảo.'],
+    26:['Giữ nguyên (thành phố trực thuộc Trung ương)','Quần thể di tích Cố đô Huế là di sản văn hoá thế giới đầu tiên của Việt Nam (1993).'],27:['Ninh Thuận + Khánh Hoà','Vịnh Nha Trang; vùng Ninh Thuận cũ nổi tiếng nho, cừu và nắng gió.'],29:['Đắk Nông + Bình Thuận + Lâm Đồng','Đà Lạt – thành phố ngàn hoa; đồi cát Mũi Né của Bình Thuận cũ.'],
+    31:['Sóc Trăng + Hậu Giang + Cần Thơ','Chợ nổi Cái Răng – nét văn hoá sông nước miền Tây.'],32:['Hải Dương + Hải Phòng','Thành phố hoa phượng đỏ; vải thiều Thanh Hà của Hải Dương cũ.'],34:['Quảng Nam + Đà Nẵng','Có phố cổ Hội An và Thánh địa Mỹ Sơn – hai di sản văn hoá thế giới.'],
+    37:['Bình Dương + Bà Rịa – Vũng Tàu + TP.HCM','Đầu tàu kinh tế cả nước, nay có cả biển Vũng Tàu và các khu công nghiệp Bình Dương.'],39:['Giữ nguyên (thủ đô)','Văn Miếu – Quốc Tử Giám là trường đại học đầu tiên của Việt Nam (1076).']};
+  const OFFB=[['Tuyên Quang','Hà Giang + Tuyên Quang','có cột cờ Lũng Cú – điểm cực Bắc Tổ quốc'],['Lai Châu','giữ nguyên','có đỉnh Pu Ta Leng cao hơn 3.000m'],['Thái Nguyên','Bắc Kạn + Thái Nguyên','nổi tiếng chè Tân Cương và hồ Ba Bể'],
+    ['Lạng Sơn','giữ nguyên','có ải Chi Lăng lịch sử'],['Sơn La','giữ nguyên','có cao nguyên Mộc Châu xanh mướt'],['Phú Thọ','Hoà Bình + Vĩnh Phúc + Phú Thọ','có Đền Hùng – nơi giỗ Tổ mùng 10 tháng 3'],
+    ['Bắc Ninh','Bắc Giang + Bắc Ninh','là quê hương Dân ca Quan họ – di sản UNESCO'],['Hưng Yên','Thái Bình + Hưng Yên','nổi tiếng nhãn lồng và đồng lúa Thái Bình'],['Hà Tĩnh','giữ nguyên','là quê hương đại thi hào Nguyễn Du'],
+    ['Quảng Trị','Quảng Bình + Quảng Trị','có Phong Nha – Kẻ Bàng và hang Sơn Đoòng'],['Quảng Ngãi','Kon Tum + Quảng Ngãi','có đảo Lý Sơn – "vương quốc tỏi"'],['Đồng Nai','Bình Phước + Đồng Nai','có Vườn quốc gia Cát Tiên']];
+  const CH=[{t:'Về ô Xuất phát, nhận 200tr',k:'to',v:0},{t:'Bay ra thủ đô Hà Nội thăm Văn Miếu',k:'to',v:39},{t:'Du lịch Đà Nẵng – Hội An. Đi qua Xuất phát được nhận 200tr',k:'to',v:34},{t:'Chinh phục Fansipan ở Lào Cai',k:'to',v:11},
+    {t:'Đặt vé tàu: đi tới nhà ga gần nhất phía trước',k:'st'},{t:'Kẹt xe giờ cao điểm: lùi lại 3 ô',k:'back',v:3},{t:'Làm xiếc xe máy quay clip câu view: vào tù! Đi đường an toàn nhé',k:'jail'},
+    {t:'Livestream bán đặc sản quê nhà, chốt đơn ầm ầm: nhận 150tr',k:'get',v:150},{t:'Video review ẩm thực vùng miền lên xu hướng: nhận 50tr',k:'get',v:50},{t:'Chia sẻ tin giả chưa kiểm chứng: phạt 30tr. Kiểm tra nguồn trước khi chia sẻ!',k:'pay',v:30},
+    {t:'Cải tạo nhà xanh – tiết kiệm điện: 25tr mỗi nhà, 100tr mỗi khách sạn',k:'rep',v:[25,100]},{t:'Lên trend "check-in sống ảo", bao cả nhóm đi ăn: trả mỗi người 50tr',k:'payall',v:50},{t:'Thẻ ra tù miễn phí (giữ lại để dùng)',k:'card'}];
+  const CC=[{t:'Ngân hàng tính nhầm có lợi cho bạn: nhận 200tr',k:'get',v:200},{t:'Bấm vào đường link lạ, lộ mã OTP: mất 100tr. Không bao giờ đưa OTP cho ai!',k:'pay',v:100},{t:'Nộp thuế điện tử đúng hạn, được hoàn 20tr',k:'get',v:20},{t:'Sinh nhật bạn! Mỗi người chuyển khoản tặng 10tr',k:'getall',v:10},
+    {t:'Ảnh quảng bá du lịch "tuyệt đối điện ảnh" đoạt giải: nhận 50tr',k:'get',v:50},{t:'Đăng ký khoá học kỹ năng số: 50tr',k:'pay',v:50},{t:'Thử thách 10.000 bước mỗi ngày: khoẻ mạnh, tiết kiệm 100tr viện phí',k:'get',v:100},{t:'Đua xe trái phép: vào tù ngay',k:'jail'},
+    {t:'Về ô Xuất phát, nhận 200tr',k:'to',v:0},{t:'Thẻ ra tù miễn phí (giữ lại để dùng)',k:'card'},{t:'Góp tiền làm đường nông thôn mới: 40tr mỗi nhà, 115tr mỗi khách sạn',k:'rep',v:[40,115]},{t:'Trồng cây xanh hưởng ứng phong trào: nhận 10tr',k:'get',v:10},{t:'Phí bảo trì ứng dụng: 25tr',k:'pay',v:25},
+    ...OFFB.map(([n,m,f])=>({t:`Bạn có biết? Tỉnh ${n} (${m}) ${f}. Thưởng kiến thức 20tr`,k:'get',v:20}))];
   const IC={go:'<svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>',
     jail:'<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>',
     park:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#3b82f6"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
@@ -1638,7 +1653,7 @@ const TiPhu=(()=>{
   function tileInfo(i){if(!S)return;const t=T[i],o=S.own[i];Snd.tap();let h='';
     if(t.k==='prop'){const lab=['Tiền thuê đất','1 nhà','2 nhà','3 nhà','4 nhà','Khách sạn'];
       h=`<div class="pcard" style="--gc:${GC[t.g]}"><div class="ph"><small>Đất · giá ${fm(t.p)}</small>${t.n}</div><table>${t.r.map((v,k)=>`<tr class="${o>=0&&S.hs[i]===k&&!(k===0&&S.hs[i])?'cur':''}"><td>${lab[k]}</td><td>${fm(v)}</td></tr>`).join('')}</table>
-        <div class="pf">Đủ bộ màu (chưa có nhà): thuê x2 · Xây mỗi nhà: <b>${fm(HC[t.g])}</b> · Thế chấp: <b>${fm(t.p/2)}</b><br>Chủ: <b>${o>=0?esc(nm(o)):'Chưa có'}</b>${S.mg[i]?' · <b style="color:#dc2626">Đang thế chấp</b>':''}</div></div>`}
+        ${INFO[i]?`<div class="pf" style="padding-bottom:4px;border-bottom:1px dashed #d8d4f0;margin-bottom:6px"><b>Sáp nhập:</b> ${INFO[i][0]}<br><b>Nổi bật:</b> ${INFO[i][1]}</div>`:''}<div class="pf">Đủ bộ màu (chưa có nhà): thuê x2 · Xây mỗi nhà: <b>${fm(HC[t.g])}</b> · Thế chấp: <b>${fm(t.p/2)}</b><br>Chủ: <b>${o>=0?esc(nm(o)):'Chưa có'}</b>${S.mg[i]?' · <b style="color:#dc2626">Đang thế chấp</b>':''}</div></div>`}
     else if(t.k==='st'||t.k==='ut'){h=`<div class="pcard" style="--gc:#475569"><div class="ph"><small>${t.k==='st'?'Nhà ga':'Công ty'} · giá ${fm(t.p)}</small>${t.n}</div><table>${t.k==='st'?[25,50,100,200].map((v,k)=>`<tr><td>Sở hữu ${k+1} ga</td><td>${fm(v)}</td></tr>`).join(''):'<tr><td>Có 1 công ty</td><td>4 × số nút</td></tr><tr><td>Có cả 2 công ty</td><td>10 × số nút</td></tr>'}</table>
         <div class="pf">Thế chấp: <b>${fm(t.p/2)}</b><br>Chủ: <b>${o>=0?esc(nm(o)):'Chưa có'}</b>${S.mg[i]?' · <b style="color:#dc2626">Đang thế chấp</b>':''}</div></div>`}
     else{const d={go:'Mỗi lần đi qua hoặc dừng ở đây nhận 200tr.',jail:'Chỉ ghé thăm thì không sao. Ở tù: đổ đôi để ra, nộp 50tr hoặc dùng thẻ ra tù. Tối đa 3 lượt.',park:'Nghỉ ngơi miễn phí.',gojail:'Đi thẳng vào tù, không nhận 200tr.',ch:'Rút một thẻ Cơ hội.',cc:'Rút một thẻ Khí vận.',tax:'Nộp '+fm(t.amt||0)+' cho ngân hàng.'}[t.k];
@@ -1714,7 +1729,7 @@ const TiPhu=(()=>{
       case'roll':if(S.phase==='roll')await doRoll();break;
       case'pay':if(S.phase==='roll'&&P.jail&&P.cash>=50){P.cash-=50;P.jail=0;log(`${P.n} nộp 50tr ra tù`)}break;
       case'card':if(S.phase==='roll'&&P.jail&&P.jc){P.jc--;P.jail=0;log(`${P.n} dùng thẻ ra tù`)}break;
-      case'buy':if(S.phase==='buy'&&P.cash>=T[S.buyI].p){P.cash-=T[S.buyI].p;S.own[S.buyI]=p;log(`${P.n} mua ${T[S.buyI].n}`);Snd.clear(2);afterLand()}break;
+      case'buy':if(S.phase==='buy'&&P.cash>=T[S.buyI].p){const bi=S.buyI;P.cash-=T[bi].p;S.own[bi]=p;log(`${P.n} mua ${T[bi].n}`);Snd.clear(2);if(INFO[bi])tt(`${T[bi].n}: ${INFO[bi][1]}`,3200);afterLand()}break;
       case'skip':if(S.phase==='buy'){log(`${P.n} không mua ${T[S.buyI].n}`);afterLand()}break;
       case'build':if(canBuild(p,i)){P.cash-=HC[T[i].g];S.hs[i]++;log(`${P.n} xây ${S.hs[i]===5?'khách sạn':'nhà'} ở ${T[i].n}`);Snd.place()}break;
       case'sell':if(canSell(p,i)){S.hs[i]--;P.cash+=HC[T[i].g]/2;log(`${P.n} bán nhà ở ${T[i].n}`)}break;
@@ -1750,7 +1765,7 @@ const TiPhu=(()=>{
     S=newState(cfg.seats.slice(),[],cfg.rounds);save();openGame()};
   $('#tpNew').onclick=()=>{Snd.tap();if(net.mode==='client'){modal('<h3>Rời phòng?</h3>',[{t:'Huỷ'},{t:'Rời phòng',pri:1,fn:leaveNet}]);return}if(!S)return;
     modal(net.mode==='host'?'<h3>Dừng ván, về phòng chờ?</h3>':'<h3>Bỏ ván này?</h3><p style="text-align:center">Quay lại màn chọn người chơi.</p>',[{t:'Huỷ'},{t:net.mode==='host'?'Về phòng chờ':'Ván mới',pri:1,fn:setup}])};
-  $('#tpHelp').onclick=()=>{Snd.tap();modal(`<h3>Luật Tỉ Phú Việt</h3><p>• Mỗi người bắt đầu với <b>1.500tr</b>. Đổ 2 xúc xắc và đi theo chiều kim đồng hồ. Qua <b>Xuất phát</b> nhận 200tr.<br>• Dừng ở ô đất chưa ai mua: được <b>mua</b> hoặc bỏ qua. Dừng ở đất người khác: trả <b>tiền thuê</b>.<br>• Có <b>đủ bộ màu</b>: tiền thuê x2 và được <b>xây nhà</b> (xây đều các ô), 4 nhà rồi lên <b>khách sạn</b>. Chạm vào ô đất để xây, bán nhà, thế chấp.<br>• Đổ <b>đôi</b> được đổ tiếp, đôi 3 lần liền thì vào tù. Ở tù: đổ đôi, nộp 50tr hoặc dùng thẻ.<br>• Thiếu tiền: tự bán nhà và thế chấp. Vẫn không đủ thì <b>phá sản</b>.<br>• Người cuối cùng còn trụ lại, hoặc giàu nhất khi hết số vòng, là <b>Tỉ Phú</b>.</p>`)};
+  $('#tpHelp').onclick=()=>{Snd.tap();modal(`<h3>Luật Tỉ Phú Việt</h3><p>• Mỗi người bắt đầu với <b>1.500tr</b>. Bàn cờ dùng <b>34 tỉnh, thành mới</b> sau sáp nhập 2025: 22 tỉnh là ô đất, 12 tỉnh còn lại xuất hiện trong thẻ Khí vận "Bạn có biết?". Đổ 2 xúc xắc và đi theo chiều kim đồng hồ. Qua <b>Xuất phát</b> nhận 200tr.<br>• Dừng ở ô đất chưa ai mua: được <b>mua</b> hoặc bỏ qua. Dừng ở đất người khác: trả <b>tiền thuê</b>.<br>• Có <b>đủ bộ màu</b>: tiền thuê x2 và được <b>xây nhà</b> (xây đều các ô), 4 nhà rồi lên <b>khách sạn</b>. Chạm vào ô đất để xây, bán nhà, thế chấp.<br>• Đổ <b>đôi</b> được đổ tiếp, đôi 3 lần liền thì vào tù. Ở tù: đổ đôi, nộp 50tr hoặc dùng thẻ.<br>• Thiếu tiền: tự bán nhà và thế chấp. Vẫn không đủ thì <b>phá sản</b>.<br>• Người cuối cùng còn trụ lại, hoặc giàu nhất khi hết số vòng, là <b>Tỉ Phú</b>.</p>`)};
   /* --- CHƠI ONLINE --- */
   const PFX='pltlogic-tiphu-';
   function badge(t,bad){const b=$('#tpBadge');b.hidden=!t;b.textContent=t||'';b.classList.toggle('off',!!bad)}
