@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Gamepad2, Menu, X } from "lucide-react";
 
 const links = [
   { href: "/", label: "Trang chủ" },
@@ -77,6 +77,16 @@ export function MobileNav() {
               </Link>
             </li>
           ))}
+          <li>
+            <a
+              href="/game/index.html"
+              onClick={() => setOpen(false)}
+              className="flex min-h-12 items-center gap-2 border-b border-slate-100 text-base font-bold text-emerald-700 hover:text-emerald-600"
+            >
+              <Gamepad2 className="h-5 w-5" aria-hidden="true" />
+              Chơi game giải trí
+            </a>
+          </li>
           <li className="py-3">
             <Link
               href="/contact"
