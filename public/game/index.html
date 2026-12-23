@@ -568,6 +568,32 @@ html:not(.dark){--txt:#2d2a55;--muted:#6f6c96;--glass:rgba(255,255,255,.75);--gl
 .hlogo{width:48px;height:48px;vertical-align:-9px;margin-right:10px;border-radius:50%;filter:drop-shadow(0 4px 3px rgba(40,50,110,.3))}
 .alogo{width:58px;height:58px;margin-bottom:6px;filter:drop-shadow(0 4px 4px rgba(40,50,110,.25))}
 .tplogo{width:clamp(22px,7vw,38px);height:auto;display:block;margin:0 auto 3px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+/* ===== XÚC XẮC 3D ===== */
+.d3host{position:relative;width:var(--ds,56px);height:var(--ds,56px);perspective:calc(var(--ds,56px)*7);flex:none}
+.d3w{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.d3c{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.d3f,.d3i{position:absolute;inset:0;backface-visibility:hidden}
+.d3i{background:#ddd9f3}
+.d3f{border-radius:16%;background:linear-gradient(145deg,#fff 0%,#f3f1ff 55%,#dcd8f5 100%);box-shadow:inset 0 0 0 calc(var(--ds,56px)*.045) var(--dc,#fff),inset 0 calc(var(--ds,56px)*-.06) calc(var(--ds,56px)*.1) rgba(80,70,160,.18);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:15%}
+.d3f span{width:74%;height:auto;aspect-ratio:1;border-radius:50%;place-self:center}
+.d3f span.on{background:radial-gradient(circle at 35% 30%,#5a5294,#1a1547 70%);box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
+.d3f1 span.on,.d3f4 span.on{background:radial-gradient(circle at 35% 30%,#ff7a92,#c81e45 70%)}
+.d3f1 span.on{width:92%}
+.d3f1,.d3i1{transform:translateZ(calc(var(--ds,56px)/2))}
+.d3f6,.d3i6{transform:rotateY(180deg) translateZ(calc(var(--ds,56px)/2))}
+.d3f3,.d3i3{transform:rotateY(90deg) translateZ(calc(var(--ds,56px)/2))}
+.d3f4,.d3i4{transform:rotateY(-90deg) translateZ(calc(var(--ds,56px)/2))}
+.d3f2,.d3i2{transform:rotateX(90deg) translateZ(calc(var(--ds,56px)/2))}
+.d3f5,.d3i5{transform:rotateX(-90deg) translateZ(calc(var(--ds,56px)/2))}
+.d3i{transform-origin:center}.d3i1{transform:translateZ(calc(var(--ds,56px)/2 - 1px))}.d3i6{transform:rotateY(180deg) translateZ(calc(var(--ds,56px)/2 - 1px))}
+.d3i3{transform:rotateY(90deg) translateZ(calc(var(--ds,56px)/2 - 1px))}.d3i4{transform:rotateY(-90deg) translateZ(calc(var(--ds,56px)/2 - 1px))}
+.d3i2{transform:rotateX(90deg) translateZ(calc(var(--ds,56px)/2 - 1px))}.d3i5{transform:rotateX(-90deg) translateZ(calc(var(--ds,56px)/2 - 1px))}
+.d3sh{position:absolute;left:8%;right:8%;bottom:-16%;height:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,20,60,.4),transparent);will-change:transform}
+.dice{width:84px;height:84px;flex:none;background:none!important;border:0!important;box-shadow:none!important;padding:0;display:flex;align-items:center;justify-content:center;--ds:60px;border-radius:20px}
+.dice.roll{animation:none}
+.dice.wait .d3host{animation:breathe 1.1s ease-in-out infinite}
+.dice.wait{animation:none}
+.tpdice{display:flex;gap:clamp(8px,2.6vw,14px);--ds:clamp(32px,9.5vw,50px);padding-bottom:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -774,7 +800,7 @@ html:not(.dark){--txt:#2d2a55;--muted:#6f6c96;--glass:rgba(255,255,255,.75);--gl
     <button class="setrow" id="setInstall" hidden><span class="si" data-icon="phone"></span><span class="st"><b>Cài vào điện thoại</b><small>Mở như ứng dụng, chơi không cần mạng</small></span></button>
     <button class="setrow danger" id="setReset"><span class="si" data-icon="trash"></span><span class="st"><b>Xoá dữ liệu chơi</b><small>Xoá kỷ lục và ván đang chơi trên máy này</small></span></button>
   </div>
-  <div class="about"><img class="alogo" src="logo.png" alt="Logo Phát Lộc Tech"><b>PLT Logic</b><span>v1.8 · build 20261222-1840</span><span>Phát triển bởi <a href="https://phatloctech.vn" target="_blank" rel="noopener">Phát Lộc Tech</a></span></div>
+  <div class="about"><img class="alogo" src="logo.png" alt="Logo Phát Lộc Tech"><b>PLT Logic</b><span>v1.8 · build 20261223-0900</span><span>Phát triển bởi <a href="https://phatloctech.vn" target="_blank" rel="noopener">Phát Lộc Tech</a></span></div>
 </section>
 
 <nav class="tabbar" id="tabbar">
@@ -870,6 +896,28 @@ applyTheme();
 const LOGO=new Image();LOGO.onload=()=>window.dispatchEvent(new Event('resize'));LOGO.src='logo.png';
 
 
+/* ===== XÚC XẮC 3D: tung, lăn, nảy như thật ===== */
+const D3PIPS={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const D3BASE={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};
+function makeDie(host){host.classList.add('d3host');host.innerHTML='';
+  const sh=document.createElement('div');sh.className='d3sh';const w=document.createElement('div');w.className='d3w';const c=document.createElement('div');c.className='d3c';
+  let h='';for(let v=1;v<=6;v++)h+=`<div class="d3i d3i${v}"></div>`;
+  for(let v=1;v<=6;v++)h+=`<div class="d3f d3f${v}">${[...Array(9)].map((_,k)=>`<span class="${D3PIPS[v].includes(k)?'on':''}"></span>`).join('')}</div>`;
+  c.innerHTML=h;w.appendChild(c);host.appendChild(sh);host.appendChild(w);
+  let rolling=false,val=0;const tf=(x,y,z)=>`rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg)`;
+  function set(v){if(rolling||!v||v===val)return;val=v;const[b,y]=D3BASE[v];c.style.transform=tf(b-12,y+18,0)}
+  function roll(v,dur){dur=dur||1200;return new Promise(res=>{if(!D3BASE[v]){res();return}rolling=true;val=v;
+    const[bx,by]=D3BASE[v],sg=()=>Math.random()<.5?-1:1,tx=bx-12+360*(2+(Math.random()*2|0))*sg(),ty=by+18+360*(2+(Math.random()*2|0))*sg(),tz=360*sg();
+    const from=c.style.transform||tf(0,0,0),S=host.offsetWidth||56,H=S*1.5,dx=S*.35*sg();
+    try{
+      c.animate([{transform:from},{transform:tf(tx,ty,tz)}],{duration:dur,easing:'cubic-bezier(.12,.65,.22,1)',fill:'forwards'});
+      w.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.5}px,${-H}px) scale(1.15)`,offset:.3},{transform:`translate(${-dx*.4}px,0) scale(1.1,.88)`,offset:.55},
+        {transform:`translate(${-dx*.6}px,${-H*.32}px) scale(1.02)`,offset:.69},{transform:`translate(${dx*.25}px,0) scale(1.05,.94)`,offset:.82},{transform:`translate(${dx*.1}px,${-H*.08}px)`,offset:.9},{transform:'translate(0,0) scale(1)'}],{duration:dur,easing:'ease-in-out'});
+      sh.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.45)',opacity:.35,offset:.3},{transform:'scale(1.1)',opacity:1,offset:.55},{transform:'scale(.75)',opacity:.6,offset:.69},{transform:'scale(1.05)',opacity:1,offset:.82},{transform:'scale(1)',opacity:1}],{duration:dur,easing:'ease-in-out'});
+    }catch(e){}
+    Snd.dice();[.55,.82].forEach((o,i)=>setTimeout(()=>{Snd.land(i);vibrate(i?8:16)},dur*o));
+    setTimeout(()=>{c.getAnimations().forEach(a=>a.cancel());c.style.transform=tf(bx-12,by+18,0);rolling=false;res()},dur)})}
+  return{set,roll,get rolling(){return rolling}}}
 /* ===== Âm thanh (tạo bằng WebAudio, không cần file) ===== */
 const Snd=(()=>{let ctx=null,on=LS.get('plt_sound',true);
   function tone(f,d=.08,type='sine',v=.12,delay=0){if(!on)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
@@ -885,7 +933,8 @@ const Snd=(()=>{let ctx=null,on=LS.get('plt_sound',true);
     pour(){[480,540,610,690,780].forEach((f,i)=>tone(f,.07,'sine',.07,i*.05))},
     light(on){tone(on?740:440,.09,'triangle',.1)},
     step(n){tone(500+(n*37)%400,.035,'sine',.05)},
-    dice(){for(let i=0;i<6;i++)tone(180+Math.random()*260,.04,'square',.04,i*.07)},
+    dice(){for(let i=0;i<9;i++)tone(220+Math.random()*420,.03,'square',.035,i*.045)},
+    land(i){tone(i?170:130,.07,'triangle',.16);tone(i?520:440,.03,'square',.05,.01)},
     kick(){tone(220,.12,'sawtooth',.1);tone(130,.25,'sawtooth',.09,.1);tone(880,.15,'triangle',.08,.18)},
     win(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.12,i*.11))},
     lose(){[392,330,262].forEach((f,i)=>tone(f,.25,'sine',.1,i*.15))}}})();
@@ -1340,7 +1389,8 @@ const Ludo=(()=>{
   function best(p,ms){let bm=ms[0],bs=-1e9;ms.forEach(m=>{const d=S.H[p][m.h];let s=Math.random()*3+m.to*.4+m.kick.length*100;
       if(d<0)s+=60;if(m.to>=51)s+=55;else if(m.to===50)s+=35;if(m.to<=50)s-=threat(p,abs(p,m.to))*22;if(d>=0&&d<=50)s+=threat(p,abs(p,d))*14;
       if(s>bs){bs=s;bm=m}});return bm}
-  function paintDice(v){dice.innerHTML=[...Array(9)].map((_,i)=>`<span class="${v&&PIPS[v].includes(i)?'on':''}"></span>`).join('')}
+  const dieL=makeDie((()=>{const h=document.createElement('div');dice.innerHTML='';dice.appendChild(h);return h})());
+  function paintDice(v){dieL.set(v||6)}
   function status(t,pr){$('#ldStatus').innerHTML=`<i style="background:${COL[S.turn]}"></i><span>${t}</span>`;if(net.mode==='host')send({t:'stat',h:t,pr:!!pr})}
   const nm=p=>(S&&S.names&&S.names[p])?esc(S.names[p]):NM[p];
   const who=p=>nm(p)+(S.seats[p]==='bot'?' (Máy)':'');
@@ -1393,8 +1443,8 @@ const Ludo=(()=>{
       else if(new Set(movable.map(m=>S.H[p][m.h]+'>'+m.to)).size===1){status(`${who(p)} đổ ${S.dice}`);timer=setTimeout(()=>doMove(movable[0]),420)}
       else status(prompt(p),1)}}
   function cView(){movable=S.phase==='move'&&mine(S.turn)?moves(S.turn,S.dice):[];render();status(prompt(S.turn));if(S.phase==='roll'&&mine(S.turn))dice.classList.add('wait')}
-  function roll(){if(busy||!S||S.phase!=='roll'||S.over)return;busy=true;clearTimeout(timer);dice.classList.remove('wait');dice.classList.add('roll');Snd.dice();if(net.mode==='host')send({t:'roll'});let n=0;
-    const iv=setInterval(()=>{paintDice(1+Math.random()*6|0);if(++n>=7){clearInterval(iv);const r=1+Math.random()*6|0;S.dice=r;paintDice(r);dice.classList.remove('roll');busy=false;afterRoll()}},75)}
+  function roll(){if(busy||!S||S.phase!=='roll'||S.over)return;busy=true;clearTimeout(timer);dice.classList.remove('wait');const r=1+Math.random()*6|0;if(net.mode==='host')send({t:'roll',r});
+    dieL.roll(r).then(()=>{S.dice=r;busy=false;afterRoll()})}
   function afterRoll(){const p=S.turn,r=S.dice,ms=moves(p,r);
     if(!ms.length){status(`${who(p)} đổ <b>${r}</b> – không đi được${r===6?', đổ lại':''}`);save();timer=setTimeout(()=>{if(r===6)resume();else next()},1000);return}
     S.phase='move';save();resume()}
@@ -1473,7 +1523,7 @@ const Ludo=(()=>{
       case'lobby':net.lobby={seats:d.seats,names:d.names};if(S){S=null;closeModal()}showLobby();break;
       case'st':applyState(d.S);break;
       case'stat':if(!S)break;if(d.pr)status(prompt(S.turn));else{const tx=new DOMParser().parseFromString(String(d.h),'text/html').body.textContent;status(esc(tx))}break;
-      case'roll':dice.classList.remove('wait');dice.classList.add('roll');Snd.dice();setTimeout(()=>dice.classList.remove('roll'),520);break;
+      case'roll':dice.classList.remove('wait');dieL.roll(d.r||1+(Math.random()*6|0));break;
       case'mv':if(!S)break;busy=true;movable=[];render();animate(d.p,d.h,d.path,()=>{(d.kick||[]).forEach(([q,h])=>burst(pcs.querySelector(`[data-p="${q}"][data-h="${h}"]`),COL[q]));
         if(d.kick&&d.kick.length){Snd.kick();vibrate(70)}else if(d.to>=51)Snd.clear(1);busy=false;if(pending){const p=pending;pending=null;applyState(p)}});break;
       case'toast':toast(String(d.m),d.ms);if(d.fx==='fin')confetti(90);break}}
@@ -1771,7 +1821,8 @@ const TiPhu=(()=>{
     else h=`<div class="bd">${t.k==='ut'?IC['ut'+(i===12?0:1)]:IC[t.k]}<span class="nm">${t.s}</span>${t.p?`<span class="pr">${t.p}</span>`:t.amt?`<span class="pr">${t.amt}</span>`:''}</div>`;
     b.innerHTML=h;b.addEventListener('click',()=>tileInfo(i));board.insertBefore(b,center);tiles.push(b)});
   /* --- vẽ --- */
-  const dieH=v=>`<div class="die">${[...Array(9)].map((_,k)=>`<span class="${PIPS[v]&&PIPS[v].includes(k)?'on':''}"></span>`).join('')}</div>`;
+  center.innerHTML='<div class="tpc-head"></div><div class="tpdice"><div id="tpdA"></div><div id="tpdB"></div></div><div class="tpstat"></div><div class="tpacts"></div><div class="tplog"></div>';
+  const dA=makeDie($('#tpdA')),dB=makeDie($('#tpdB')),cH=center.querySelector('.tpc-head'),cS=center.querySelector('.tpstat'),cA=center.querySelector('.tpacts'),cL=center.querySelector('.tplog');
   function render(){if(!S)return;
     tiles.forEach((b,i)=>{const t=T[i];if(!('p' in t))return;const o=S.own[i];b.classList.toggle('own',o>=0);b.style.setProperty('--oc',o>=0?PC[o]:'transparent');b.classList.toggle('mg',!!S.mg[i]);
       if(t.k==='prop'){const cb=b.querySelector('.cb'),n=S.hs[i];const h=n===5?'<i class="h"></i>':'<i></i>'.repeat(n);if(cb.innerHTML!==h)cb.innerHTML=h}});
@@ -1793,9 +1844,9 @@ const TiPhu=(()=>{
     else if(S.phase==='end'){st=me?`${esc(nm(p))} có thể xây nhà, thế chấp…`:`<b>${esc(nm(p))}</b> đang xử lý…`;if(me)btn=`<button class="tpb pri" data-a="end">Kết thúc lượt</button>`}
     if(me&&!S.over&&S.own.some(o=>o===p))btn+=`<button class="tpb" data-a="assets">Tài sản</button>`;
     const rd=S.maxR?`Vòng ${Math.min(S.round,S.maxR)}/${S.maxR}`:`Vòng ${S.round}`;
-    const d=rolling?[1+rnd(6),1+rnd(6)]:S.d;
-    center.innerHTML=`<div class="tpc-head"><img class="tplogo" src="logo.png" alt=""><b>TỈ PHÚ VIỆT</b><small>${rd}</small></div><div class="tpdice${rolling?' roll':''}">${dieH(d[0])}${dieH(d[1])}</div>
-      <div class="tpstat"><i style="background:${PC[p]}"></i><span>${st}</span></div><div class="tpacts">${btn}</div><div class="tplog">${S.log.slice(0,3).map(l=>`<div>${esc(l)}</div>`).join('')}</div>`}
+    if(!rolling){dA.set(S.d[0]);dB.set(S.d[1])}
+    const hh=`<img class="tplogo" src="logo.png" alt=""><b>TỈ PHÚ VIỆT</b><small>${rd}</small>`;if(cH.innerHTML!==hh)cH.innerHTML=hh;
+    cS.innerHTML=`<i style="background:${PC[p]}"></i><span>${st}</span>`;cA.innerHTML=btn;cL.innerHTML=S.log.slice(0,3).map(l=>`<div>${esc(l)}</div>`).join('')}
   center.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;Snd.tap();
     if(a==='info')return tileInfo(+b.dataset.i);if(a==='assets')return assets();doAct({a})});
   function doAct(a){if(!S||busy||!mine(S.turn))return;if(net.mode==='client'){net.conn.send(a);return}act(S.turn,a)}
@@ -1868,8 +1919,8 @@ const TiPhu=(()=>{
   function showCard(c){if(!c)return;const el=document.createElement('div');toast((c.k==='ch'?'Cơ hội: ':'Khí vận: ')+c.t,2600)}
   function afterLand(){const P=S.pl[S.turn];if(S.over)return;if(P.out){S.phase='end';return}
     S.phase=(S.dbl>0&&!P.jail&&!S.noExtra)?'roll':'end'}
-  async function doRoll(){const p=S.turn,P=S.pl[p];rolling=true;render();Snd.dice();if(net.mode==='host')send({t:'roll'});
-    for(let k=0;k<6;k++){await sleep(80);renderCenter()}rolling=false;const a=1+rnd(6),b=1+rnd(6);S.d=[a,b];render();const dbl=a===b,sum=a+b;await sleep(250);
+  async function doRoll(){const p=S.turn,P=S.pl[p];const a=1+rnd(6),b=1+rnd(6);rolling=true;render();if(net.mode==='host')send({t:'roll',d:[a,b]});
+    await Promise.all([dA.roll(a,1200),dB.roll(b,1320)]);rolling=false;S.d=[a,b];render();const dbl=a===b,sum=a+b;await sleep(300);
     if(P.jail){if(dbl){P.jail=0;S.noExtra=true;log(`${P.n} đổ đôi, ra tù`);tt(`${P.n} ra tù!`)}
       else if(P.jail>=3){log(`${P.n} hết 3 lượt, nộp 50tr ra tù`);await pay(p,-1,50);if(P.out){afterLand();return}P.jail=0;S.noExtra=true}
       else{P.jail++;log(`${P.n} chưa đổ được đôi`);S.phase='end';return}}
@@ -1957,7 +2008,7 @@ const TiPhu=(()=>{
       case'deny':toast(String(d.m||'Không vào được phòng'),2500);leaveNet();break;
       case'lobby':net.lobby={seats:d.seats,names:d.names};if(S){S=null;closeModal()}showLobby();break;
       case'st':applyState(d.S);break;
-      case'roll':if(!S)break;rolling=true;Snd.dice();renderCenter();{let k=0;const iv=setInterval(()=>{renderCenter();if(++k>6){clearInterval(iv);rolling=false;renderCenter()}},80)}break;
+      case'roll':if(!S)break;rolling=true;renderCenter();{const dd=Array.isArray(d.d)?d.d:[1+rnd(6),1+rnd(6)];Promise.all([dA.roll(dd[0],1200),dB.roll(dd[1],1320)]).then(()=>{rolling=false;renderCenter()})}break;
       case'mv':if(!S)break;busy=true;stepTok(d.p,d.path).then(()=>{busy=false;if(pending){const s=pending;pending=null;applyState(s)}});break;
       case'card':showCard(d.c);break;
       case'toast':toast(String(d.m),d.ms);break}}
