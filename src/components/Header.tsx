@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "./ui/Button";
 import { MobileNav } from "./MobileNav";
 import { SiteMenu } from "./SiteMenu";
-import { LEARN_LINKS, SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
+import { UTILITY_LINKS, SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
 
 export function Header() {
   return (
@@ -27,7 +27,7 @@ export function Header() {
           {SHOW_VERIFIED_CASES && (
             <Link href="/#du-an" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Dự án</Link>
           )}
-          <SiteMenu label="Học tập" heading="Học tập & tri thức từ Phát Lộc Tech" items={LEARN_LINKS} />
+          <SiteMenu label="Tiện ích" heading="Các trang của Phát Lộc Tech" items={UTILITY_LINKS} />
           <Link href="/contact" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Liên hệ</Link>
         </nav>
         <div className="flex items-center gap-3 md:gap-6">

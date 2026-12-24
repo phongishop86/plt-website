@@ -60,8 +60,7 @@ export function SiteMenu({ label, heading, items }: { label: string; heading: st
             <li key={href}>
               <a
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 onClick={() => setOpen(false)}
                 className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-slate-50"
               >

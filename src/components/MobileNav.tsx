@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { LEARN_LINKS, SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
+import { UTILITY_LINKS, SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
 
 const links = [
   { href: "/", label: "Trang chủ" },
@@ -78,12 +78,11 @@ export function MobileNav() {
               </Link>
             </li>
           ))}
-          {LEARN_LINKS.map(({ name, href }) => (
+          {UTILITY_LINKS.map(({ name, href }) => (
             <li key={href}>
               <a
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 onClick={() => setOpen(false)}
                 className="flex min-h-12 items-center justify-between border-b border-slate-100 text-base font-bold text-primary hover:text-secondary"
               >
