@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { LeadForm } from "@/components/LeadForm";
 import { ContactButton } from "@/components/ContactButton";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
 import { 
   Monitor, Server, Shield, Cloud, Code, FileDigit, Search, FileText, Wrench, 
   Handshake, CheckCircle, HeadphonesIcon, TrendingUp, Cpu, HardDrive, Printer, 
@@ -455,6 +456,8 @@ export default function Home() {
         </div>
       </section>
 
+      {SHOW_VERIFIED_CASES && (
+      <>
       {/* PROJECTS */}
       <section id="du-an" className="scroll-mt-20 py-section-tight lg:py-section-tight-lg bg-white">
         <div className="container mx-auto px-4">
@@ -563,6 +566,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      </>
+      )}
 
       {/* QUOTE FORM */}
       <section id="bao-gia" className="bg-white py-section border-b border-slate-200">

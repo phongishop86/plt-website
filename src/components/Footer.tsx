@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Phone, MapPin, Mail, ChevronRight } from "lucide-react";
+import { LEARN_LINKS, COMMUNITY_LINKS } from "@/lib/ecosystem";
 
 export function Footer() {
   return (
@@ -7,7 +8,7 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
           {/* Brand Col */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <Link href="/" className="flex items-center gap-3 mb-6">
               <div className="w-12 h-12 bg-white rounded-lg p-1">
                 <img src="/PLT-Logo-VNPT-final.png" alt="Phát Lộc Tech" className="w-full h-full object-contain" />
@@ -51,12 +52,27 @@ export function Footer() {
             <h4 className="font-bold text-white mb-6 text-base">Chính sách</h4>
             <ul className="space-y-3 text-sm">
               <li><Link href="/chinh-sach-bao-mat" className="hover:text-secondary flex items-center gap-2"><ChevronRight className="w-4 h-4"/> Chính sách bảo mật</Link></li>
-              <li><a href="/game/index.html" className="hover:text-secondary flex items-center gap-2"><ChevronRight className="w-4 h-4"/> Chơi game PLT Logic</a></li>
+            </ul>
+          </div>
+
+          {/* Links Col 3: học tập + sản phẩm cộng đồng */}
+          <div className="lg:col-span-2">
+            <h4 className="font-bold text-white mb-6 text-base">Học tập</h4>
+            <ul className="space-y-3 text-sm mb-6">
+              {LEARN_LINKS.map((l) => (
+                <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-secondary flex items-center gap-2"><ChevronRight className="w-4 h-4"/> {l.name}</a></li>
+              ))}
+            </ul>
+            <h4 className="font-bold text-white mb-4 text-base">Sản phẩm cộng đồng</h4>
+            <ul className="space-y-3 text-sm">
+              {COMMUNITY_LINKS.map((l) => (
+                <li key={l.href}><a href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="hover:text-secondary flex items-center gap-2"><ChevronRight className="w-4 h-4"/> {l.name}</a></li>
+              ))}
             </ul>
           </div>
 
           {/* Map Col */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h4 className="font-bold text-white mb-6 text-base">Bản đồ</h4>
             <div className="w-full h-40 bg-slate-800 rounded-xl overflow-hidden border border-white/10">
               <iframe 

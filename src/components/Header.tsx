@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Button } from "./ui/Button";
 import { MobileNav } from "./MobileNav";
-import { Gamepad2 } from "lucide-react";
+import { SiteMenu } from "./SiteMenu";
+import { LEARN_LINKS, SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
 
 export function Header() {
   return (
@@ -23,12 +24,11 @@ export function Header() {
             Giải pháp AI
           </Link>
           <Link href="/#dich-vu" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Hệ sinh thái CNTT</Link>
-          <Link href="/#du-an" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Dự án</Link>
+          {SHOW_VERIFIED_CASES && (
+            <Link href="/#du-an" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Dự án</Link>
+          )}
+          <SiteMenu label="Học tập" heading="Học tập & tri thức từ Phát Lộc Tech" items={LEARN_LINKS} />
           <Link href="/contact" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Liên hệ</Link>
-          <a href="/game/index.html" className="text-sm font-bold text-emerald-700 hover:text-emerald-600 transition-colors flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
-            <Gamepad2 className="w-4 h-4" aria-hidden="true" />
-            Chơi game
-          </a>
         </nav>
         <div className="flex items-center gap-3 md:gap-6">
           <div className="hidden md:flex flex-col text-right">
