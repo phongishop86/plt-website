@@ -1,6 +1,7 @@
 // PLT Logic – service worker: lưu toàn bộ app (kể cả font) để chơi offline
-const CACHE = 'plt-logic-v1.8-20261223-0900';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './peerjs.min.js', './logo.png'];
+const CACHE = 'plt-logic-v1.10-20261227-1625';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './peerjs.min.js', './logo.png',
+  './bimo/index.html', './bimo/manifest.json', './bimo/icon-192.png', './bimo/icon-512.png'];
 const FONT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
