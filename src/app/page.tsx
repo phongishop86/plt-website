@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { LeadForm } from "@/components/LeadForm";
 import { ContactButton } from "@/components/ContactButton";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { NeedCards } from "@/components/NeedCards";
+import { CapabilityMarquee } from "@/components/CapabilityMarquee";
 import { SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
 import { 
   Monitor, Server, Shield, Cloud, Code, FileDigit, Search, FileText, Wrench, 
@@ -98,6 +100,24 @@ export default function Home() {
                 </Button>
               </Link>
             </div>
+
+            <div className="hero-in hero-in-4 mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
+              {[
+                { href: "#bao-gia", label: "Nhận báo giá", sub: "Nhân viên gọi lại sớm" },
+                { href: "tel:0932685794", label: "Gọi hotline", sub: "0932 685 794" },
+                { href: "https://zalo.me/0932685794", label: "Nhắn Zalo", sub: "Hỏi nhanh, gửi ảnh thiết bị" },
+              ].map((a) => (
+                <a
+                  key={a.label}
+                  href={a.href}
+                  {...(a.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span className="block text-base font-black italic text-white">{a.label}</span>
+                  <span className="block text-sm text-blue-100/80">{a.sub}</span>
+                </a>
+              ))}
+            </div>
         </div>
       </section>
 
@@ -130,6 +150,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <CapabilityMarquee />
 
       {/* AI SOLUTIONS SECTION - POWERED BY CLAUDE */}
       <section id="giai-phap-ai" className="scroll-mt-20 py-section-tight lg:py-section-tight-lg bg-gradient-to-b from-navy via-navy-2 to-navy text-white relative overflow-hidden">
@@ -418,20 +440,34 @@ export default function Home() {
         </div>
       </section>
 
+      {/* BẠN ĐANG CẦN GÌ */}
+      <section className="bg-white py-section">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-14">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-secondary">Mỗi nơi một nhu cầu</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5 tracking-tight">
+              Bạn đang cần <span className="italic text-secondary">gì</span>?
+            </h2>
+            <p className="text-slate-600 text-lg">Chọn nơi làm việc của bạn, lật thẻ xem thường cần những gì.</p>
+          </div>
+          <NeedCards />
+        </div>
+      </section>
+
       {/* PROCESS */}
       <section className="bg-slate-100 py-section border-y border-slate-200">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-6 tracking-tight">
-              Quy trình triển khai
+              Bốn bước, <span className="italic text-secondary">rõ ràng</span>.
             </h2>
-            <p className="text-slate-600 text-lg">Bốn bước rõ ràng, minh bạch tiến độ, không phát sinh bất ngờ.</p>
+            <p className="text-slate-600 text-lg">Quy trình triển khai minh bạch tiến độ, không phát sinh bất ngờ.</p>
           </div>
           
           <div className="relative max-w-5xl mx-auto">
             <div className="hidden md:block absolute top-12 left-[10%] right-[10%] h-[2px] bg-slate-300 z-0" />
             
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10" data-reveal>
               {[
                 { title: "Tiếp nhận yêu cầu", desc: "Ghi nhận nhu cầu qua điện thoại hoặc trực tiếp.", icon: Search, color: "text-secondary", border: "group-hover:border-secondary", shadow: "shadow-secondary/30" },
                 { title: "Khảo sát & tư vấn", desc: "Khảo sát thực tế, đề xuất giải pháp phù hợp ngân sách.", icon: FileText, color: "text-secondary", border: "group-hover:border-secondary", shadow: "shadow-secondary/30" },
@@ -569,6 +605,19 @@ export default function Home() {
 
       </>
       )}
+
+      {/* CLOSING CTA */}
+      <section className="bg-navy py-16 text-center">
+        <div className="container mx-auto px-4">
+          <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-200">Sẵn sàng khi bạn cần</p>
+          <h2 className="text-4xl md:text-6xl font-black text-white tracking-tight">
+            Đến lượt <span className="italic text-secondary">doanh nghiệp bạn</span>.
+          </h2>
+          <a href="#bao-gia" className="mt-8 inline-flex items-center gap-2 text-lg font-bold text-white underline underline-offset-8 decoration-secondary hover:decoration-white">
+            Nhận tư vấn miễn phí <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
 
       {/* QUOTE FORM */}
       <section id="bao-gia" className="bg-white py-section border-b border-slate-200">
