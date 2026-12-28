@@ -74,7 +74,7 @@ export default function Home() {
             <div className="hero-in hero-in-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-secondary/30 backdrop-blur-md mb-6">
               <Sparkles className="w-4 h-4 text-secondary" />
               <span className="text-xs md:text-sm font-bold text-blue-200 uppercase tracking-widest">
-                Đổi Mới Sáng Tạo • Ứng Dụng Nền Tảng Claude AI
+                Ứng dụng Claude AI cho doanh nghiệp
               </span>
             </div>
 
@@ -85,7 +85,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="hero-in hero-in-3 text-lg md:text-xl text-slate-300 mb-8 max-w-3xl leading-relaxed">
-              Phát Lộc Tech phát triển các giải pháp trợ lý AI thông minh tích hợp trên nền tảng Claude, hỗ trợ đội ngũ IT tra cứu tài liệu kỹ thuật, tự động hóa tác nghiệp và chuẩn hóa hạ tầng số doanh nghiệp với tiêu chuẩn bảo mật khắt khe nhất.
+              Trợ lý AI trên nền tảng Claude giúp đội IT tra cứu tài liệu nhanh, tự động hóa việc lặp lại và chuẩn hóa hạ tầng, với dữ liệu được bảo mật chặt chẽ.
             </p>
             
             <div className="hero-in hero-in-4 flex flex-wrap gap-4">
