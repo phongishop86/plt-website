@@ -58,7 +58,7 @@ export default function Home() {
       <section className="relative pt-12 pb-14 md:pt-16 md:pb-20 overflow-hidden bg-navy">
         <div className="hero-bg absolute inset-0 z-0 opacity-40">
           <Image 
-            src="/hero-bg.png" 
+            src="/hero-bg.webp" 
             alt="Futuristic Cityscape" 
             fill 
             className="object-cover object-center"
@@ -322,7 +322,7 @@ export default function Home() {
             {/* Center Hub */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
               <div className="w-28 h-28 md:w-36 md:h-36 relative flex items-center justify-center hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_30px_rgba(6,147,227,0.3)] bg-white rounded-full p-2 border-4 border-slate-50">
-                <img src="/PLT-Logo-VNPT-final.png" alt="PLT Logo Ecosystem" className="w-full h-full object-contain" />
+                <img src="/plt-logo.webp" width={320} height={320} alt="PLT Logo Ecosystem" className="w-full h-full object-contain" />
               </div>
             </div>
 
