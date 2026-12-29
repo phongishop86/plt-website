@@ -10,7 +10,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link href="/" className="flex items-center gap-3 mb-6">
               <div className="w-12 h-12 bg-white rounded-lg p-1">
-                <img src="/PLT-Logo-VNPT-final.png" alt="Phát Lộc Tech" className="w-full h-full object-contain" />
+                <img src="/plt-logo.webp" width={320} height={320} alt="Phát Lộc Tech" className="w-full h-full object-contain" />
               </div>
               <span className="font-black text-2xl text-white tracking-tight">PHÁT LỘC TECH</span>
             </Link>

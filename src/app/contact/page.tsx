@@ -19,7 +19,7 @@ export default function ContactPage() {
       <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden bg-navy">
         <div className="absolute inset-0 z-0 opacity-20">
           <Image 
-            src="/hero-bg.png" 
+            src="/hero-bg.webp" 
             alt="Futuristic Cityscape" 
             fill 
             className="object-cover object-center"

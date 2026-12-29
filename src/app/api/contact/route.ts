@@ -40,7 +40,7 @@ async function saveToSheet(lead: Lead): Promise<boolean> {
     await sheets.spreadsheets.values.append({
       spreadsheetId: GOOGLE_SHEET_ID,
       range: "Sheet1!A1:J1",
-      valueInputOption: "USER_ENTERED",
+      valueInputOption: "RAW", // ghi nguyên văn, không chạy nội dung khách gõ như công thức
       requestBody: {
         values: [
           [
