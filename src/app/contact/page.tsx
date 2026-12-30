@@ -87,7 +87,7 @@ export default function ContactPage() {
                       <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-secondary">
                         <Award className="w-4 h-4" />
                       </div>
-                      <span className="text-sm font-medium text-slate-700">Cam kết chất lượng 100%</span>
+                      <span className="text-sm font-medium text-slate-700">Cam kết làm đúng nhu cầu</span>
                     </div>
                   </div>
 
@@ -132,7 +132,7 @@ export default function ContactPage() {
               {/* Form Card */}
               <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 md:p-12">
                 <h3 className="text-2xl font-black text-primary mb-2">Gửi Yêu Cầu Cho Chúng Tôi</h3>
-                <p className="text-slate-500 mb-8">Chúng tôi sẽ phản hồi yêu cầu của bạn trong vòng 30 phút (giờ hành chính).</p>
+                <p className="text-slate-500 mb-8">Chúng tôi sẽ phản hồi yêu cầu của bạn sớm nhất có thể trong giờ hành chính.</p>
                 
                 <LeadForm
                   source="trang-lien-he"

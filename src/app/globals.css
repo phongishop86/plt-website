@@ -203,3 +203,106 @@ html[data-reveal-ready] [data-reveal]:not([data-reveal="in"]) > * {
     animation: overlay-out 120ms ease both;
   }
 }
+
+/* ------------------------------------------------------------------
+   Dải năng lực chạy ngang (marquee) và thẻ lật.
+   Học từ cách kể chuyện của trang CapCut Creator Quest.
+   ------------------------------------------------------------------ */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+  .marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
+}
+.flip {
+  perspective: 1100px;
+}
+.flip-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease-out);
+}
+.flip[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .flip:hover .flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Đồ thị nút (kiểu ComfyUI): dây chạy dòng, nút sáng khi "chạy".
+   ------------------------------------------------------------------ */
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -13;
+  }
+}
+.wire {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 7;
+  animation: wire-flow 900ms linear infinite;
+  transition: stroke 300ms var(--ease-out);
+}
+@keyframes node-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.node-bar {
+  transform-origin: left;
+  animation: node-bar 900ms linear forwards;
+}
+.node-card {
+  transition: box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out);
+}
+.node-card[data-state="running"] {
+  border-color: var(--success);
+  box-shadow: 0 0 0 1px var(--success), 0 0 28px rgba(0, 208, 132, 0.35);
+}
+.node-card[data-state="done"] {
+  border-color: rgba(0, 208, 132, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wire,
+  .node-bar {
+    animation: none;
+  }
+}

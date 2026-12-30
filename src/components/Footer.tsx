@@ -51,7 +51,6 @@ export function Footer() {
             <h4 className="font-bold text-white mb-6 text-base">Chính sách</h4>
             <ul className="space-y-3 text-sm">
               <li><Link href="/chinh-sach-bao-mat" className="hover:text-secondary flex items-center gap-2"><ChevronRight className="w-4 h-4"/> Chính sách bảo mật</Link></li>
-              <li><a href="/game/index.html" className="hover:text-secondary flex items-center gap-2"><ChevronRight className="w-4 h-4"/> Chơi game PLT Logic</a></li>
             </ul>
           </div>
 
@@ -74,6 +73,7 @@ export function Footer() {
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} CÔNG TY TNHH PHÁT LỘC TECH. MST: 0319347662.</p>
+          <p className="mt-1 text-xs opacity-70">Claude là nhãn hiệu của Anthropic PBC. Phát Lộc Tech là đơn vị độc lập, không đại diện cho Anthropic.</p>
           <p>Thiết kế với sự tận tâm.</p>
         </div>
       </div>

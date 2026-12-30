@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { Gamepad2, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { UTILITY_LINKS, SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
 
 const links = [
   { href: "/", label: "Trang chủ" },
   { href: "/#giai-phap-ai", label: "Giải pháp AI" },
-  { href: "/#dich-vu", label: "Hệ sinh thái CNTT" },
-  { href: "/#du-an", label: "Dự án" },
+  { href: "/#dich-vu", label: "Dịch vụ" },
+  ...(SHOW_VERIFIED_CASES ? [{ href: "/#du-an", label: "Dự án" }] : []),
   { href: "/contact", label: "Liên hệ" },
 ];
 
@@ -77,16 +78,19 @@ export function MobileNav() {
               </Link>
             </li>
           ))}
-          <li>
-            <a
-              href="/game/index.html"
-              onClick={() => setOpen(false)}
-              className="flex min-h-12 items-center gap-2 border-b border-slate-100 text-base font-bold text-emerald-700 hover:text-emerald-600"
-            >
-              <Gamepad2 className="h-5 w-5" aria-hidden="true" />
-              Chơi game giải trí
-            </a>
-          </li>
+          {UTILITY_LINKS.map(({ name, href }) => (
+            <li key={href}>
+              <a
+                href={href}
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                onClick={() => setOpen(false)}
+                className="flex min-h-12 items-center justify-between border-b border-slate-100 text-base font-bold text-primary hover:text-secondary"
+              >
+                {name}
+                <ArrowUpRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
           <li className="py-3">
             <Link
               href="/contact"
