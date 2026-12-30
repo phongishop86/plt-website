@@ -1500,7 +1500,7 @@ const Ludo=(()=>{
   function hostData(c,d){if(!d||typeof d!=='object'||net.mode!=='host')return;
     if(d.a==='join'){if(S){c.conn.send({t:'deny',m:'Ván đã bắt đầu, chờ ván sau nhé'});setTimeout(()=>c.conn.close(),400);return}
       const seat=[1,2,3].find(p=>net.lobby.seats[p]!=='remote');if(seat==null){c.conn.send({t:'deny',m:'Phòng đã đủ 4 người'});setTimeout(()=>c.conn.close(),400);return}
-      c.seat=seat;c.name=String(d.name||'Khách').slice(0,14);net.lobby.seats[seat]='remote';net.lobby.names[seat]=c.name;c.conn.send({t:'hello',seat,code:net.code});lobbyCast();Snd.clear(1);toast(c.name+' đã vào phòng');return}
+      c.seat=seat;c.name=String(d.name||'Khách').replace(/[<>&"'`]/g,'').slice(0,14)||'Khách';net.lobby.seats[seat]='remote';net.lobby.names[seat]=c.name;c.conn.send({t:'hello',seat,code:net.code});lobbyCast();Snd.clear(1);toast(c.name+' đã vào phòng');return}
     if(!S||c.seat==null||S.turn!==c.seat||busy||S.over)return;
     if(d.a==='roll'&&S.phase==='roll')roll();
     else if(d.a==='move'&&S.phase==='move'){const m=movable.find(x=>x.h===d.h);if(m)doMove(m)}}
@@ -1989,7 +1989,7 @@ const TiPhu=(()=>{
   function hostData(c,d){if(!d||typeof d!=='object'||net.mode!=='host')return;
     if(d.a==='join'){if(S){c.conn.send({t:'deny',m:'Ván đã bắt đầu, chờ ván sau nhé'});setTimeout(()=>c.conn.close(),400);return}
       const seat=[1,2,3].find(p=>net.lobby.seats[p]!=='remote');if(seat==null){c.conn.send({t:'deny',m:'Phòng đã đủ 4 người'});setTimeout(()=>c.conn.close(),400);return}
-      c.seat=seat;c.name=String(d.name||'Khách').slice(0,14);net.lobby.seats[seat]='remote';net.lobby.names[seat]=c.name;c.conn.send({t:'hello',seat,code:net.code});lobbyCast();Snd.clear(1);toast(c.name+' đã vào phòng');return}
+      c.seat=seat;c.name=String(d.name||'Khách').replace(/[<>&"'`]/g,'').slice(0,14)||'Khách';net.lobby.seats[seat]='remote';net.lobby.names[seat]=c.name;c.conn.send({t:'hello',seat,code:net.code});lobbyCast();Snd.clear(1);toast(c.name+' đã vào phòng');return}
     if(!S||c.seat==null||S.turn!==c.seat)return;act(c.seat,d)}
   function hostClose(c){net.conns=(net.conns||[]).filter(x=>x!==c);if(c.seat==null||net.mode!=='host')return;
     if(S){const P=S.pl[c.seat];if(P.type==='remote'){P.type='bot';tt(c.name+' đã thoát – máy chơi thay',2200);save();render();schedule()}}

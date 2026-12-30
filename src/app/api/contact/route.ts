@@ -20,6 +20,19 @@ type Lead = {
   dueAt: string;
 };
 
+// Giới hạn tần suất theo IP (tốt nhất có thể trên serverless: mỗi instance giữ bộ nhớ riêng)
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 5;
+const hits = new Map<string, number[]>();
+function tooMany(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < RATE_WINDOW_MS)) hits.delete(k);
+  return recent.length > RATE_MAX;
+}
+
 const clip = (v: unknown, max: number) =>
   (typeof v === "string" ? v : "").trim().slice(0, max);
 
@@ -40,7 +53,8 @@ async function saveToSheet(lead: Lead): Promise<boolean> {
     await sheets.spreadsheets.values.append({
       spreadsheetId: GOOGLE_SHEET_ID,
       range: "Sheet1!A1:J1",
-      valueInputOption: "USER_ENTERED",
+      // RAW: chống chèn công thức (=IMPORTXML…) vào Google Sheet
+      valueInputOption: "RAW",
       requestBody: {
         values: [
           [
@@ -134,6 +148,11 @@ async function sendEmail(lead: Lead): Promise<boolean> {
 }
 
 export async function POST(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (tooMany(ip)) {
+    return NextResponse.json({ error: "Bạn gửi quá nhiều lần. Vui lòng gọi hotline 0932 685 794." }, { status: 429 });
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();

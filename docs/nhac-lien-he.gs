@@ -26,7 +26,7 @@ function doPost(e) {
     if (!d.name || !d.phone) return json({ success: false, error: "missing" });
     const sheet = SpreadsheetApp.getActive().getSheetByName(TEN_SHEET);
     const now = Utilities.formatDate(new Date(), "Asia/Ho_Chi_Minh", "HH:mm:ss dd/MM/yyyy");
-    sheet.appendRow([now, d.name, d.phone, d.service, d.note, d.email, d.source, "Đồng ý xử lý dữ liệu: " + d.consentAt, "Mới", d.dueAt, "đã báo"]);
+    sheet.appendRow([now, lamSach(d.name), lamSach(d.phone), lamSach(d.service), lamSach(d.note), lamSach(d.email), lamSach(d.source), "Đồng ý xử lý dữ liệu: " + d.consentAt, "Mới", d.dueAt, "đã báo"]);
     MailApp.sendEmail({
       to: NHAN_VIEN,
       subject: `[Phát Lộc Tech] Khách mới: ${d.name} (${d.phone}) - gọi trước ${d.dueAt}`,
@@ -113,4 +113,11 @@ function parseVnDate(v) {
     : [m[4], m[5], m[6] || 0, m[1], m[2], m[3]];
   // giờ Việt Nam = UTC+7
   return Date.UTC(+y, +mo - 1, +d, +h - 7, +mi, +se);
+}
+
+
+// Chống chèn công thức vào Google Sheet: ô bắt đầu bằng = + - @ sẽ được thêm dấu nháy đơn phía trước.
+function lamSach(v) {
+  var t = String(v == null ? "" : v);
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
 }

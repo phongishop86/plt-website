@@ -8,6 +8,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { ContactButton } from "@/components/ContactButton";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { NeedCards } from "@/components/NeedCards";
+import { WorkflowGraph } from "@/components/WorkflowGraph";
 import { CapabilityMarquee } from "@/components/CapabilityMarquee";
 import { SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
 import { 
@@ -69,6 +70,7 @@ export default function Home() {
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-transparent z-0"></div>
+        <div className="absolute inset-0 z-0 [background-image:radial-gradient(rgba(255,255,255,0.10)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden="true"></div>
         
         <div className="container mx-auto px-4 relative z-10">
             <div className="hero-in hero-in-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-secondary/30 backdrop-blur-md mb-6">
@@ -454,41 +456,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROCESS */}
-      <section className="bg-slate-100 py-section border-y border-slate-200">
+      {/* QUY TRÌNH DẠNG ĐỒ THỊ NÚT */}
+      <section id="quy-trinh" className="bg-slate-100 py-section border-y border-slate-200">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-6 tracking-tight">
-              Bốn bước, <span className="italic text-secondary">rõ ràng</span>.
+          <div className="text-center mb-12">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-secondary">Cách chúng tôi làm việc</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-5 tracking-tight">
+              Từ nhu cầu đến hệ thống <span className="italic text-secondary">chạy ổn</span>.
             </h2>
-            <p className="text-slate-600 text-lg">Quy trình triển khai minh bạch tiến độ, không phát sinh bất ngờ.</p>
+            <p className="text-slate-600 text-lg">Mỗi khối là một bước, nối với nhau thành một quy trình rõ ràng.</p>
           </div>
-          
-          <div className="relative max-w-5xl mx-auto">
-            <div className="hidden md:block absolute top-12 left-[10%] right-[10%] h-[2px] bg-slate-300 z-0" />
-            
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10" data-reveal>
-              {[
-                { title: "Tiếp nhận yêu cầu", desc: "Ghi nhận nhu cầu qua điện thoại hoặc trực tiếp.", icon: Search, color: "text-secondary", border: "group-hover:border-secondary", shadow: "shadow-secondary/30" },
-                { title: "Khảo sát & tư vấn", desc: "Khảo sát thực tế, đề xuất giải pháp phù hợp ngân sách.", icon: FileText, color: "text-secondary", border: "group-hover:border-secondary", shadow: "shadow-secondary/30" },
-                { title: "Triển khai lắp đặt", desc: "Thi công đúng tiến độ cam kết, an toàn, gọn gàng.", icon: Wrench, color: "text-secondary", border: "group-hover:border-secondary", shadow: "shadow-secondary/30" },
-                { title: "Nghiệm thu & hỗ trợ", desc: "Bàn giao, hướng dẫn và hỗ trợ kỹ thuật lâu dài.", icon: Handshake, color: "text-secondary", border: "group-hover:border-secondary", shadow: "shadow-secondary/30" }
-              ].map((step, idx) => (
-                <div key={idx} className="flex flex-col items-center text-center">
-                  <div className="relative mb-6 group">
-                    <div className={`w-24 h-24 bg-white rounded-2xl border-2 border-slate-200 shadow-sm flex items-center justify-center ${step.border} group-hover:shadow-[0_0_20px_rgba(0,0,0,0.1)] transition-[border-color,box-shadow,transform] duration-200 ease-out-strong group-hover:-translate-y-1`}>
-                      <step.icon className={`w-10 h-10 ${step.color}`} />
-                    </div>
-                    <div className={`absolute -top-3 -right-3 w-8 h-8 bg-slate-800 text-white rounded-full flex items-center justify-center font-bold font-mono shadow-md`}>
-                      {idx + 1}
-                    </div>
-                  </div>
-                  <h3 className="font-bold text-lg mb-2 text-primary">{step.title}</h3>
-                  <p className="text-sm text-slate-600">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <WorkflowGraph />
         </div>
       </section>
 

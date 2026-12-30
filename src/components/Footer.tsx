@@ -73,6 +73,7 @@ export function Footer() {
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} CÔNG TY TNHH PHÁT LỘC TECH. MST: 0319347662.</p>
+          <p className="mt-1 text-xs opacity-70">Claude là nhãn hiệu của Anthropic PBC. Phát Lộc Tech là đơn vị độc lập, không đại diện cho Anthropic.</p>
           <p>Thiết kế với sự tận tâm.</p>
         </div>
       </div>

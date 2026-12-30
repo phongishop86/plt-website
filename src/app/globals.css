@@ -261,3 +261,48 @@ html[data-reveal-ready] [data-reveal]:not([data-reveal="in"]) > * {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Đồ thị nút (kiểu ComfyUI): dây chạy dòng, nút sáng khi "chạy".
+   ------------------------------------------------------------------ */
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -13;
+  }
+}
+.wire {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 7;
+  animation: wire-flow 900ms linear infinite;
+  transition: stroke 300ms var(--ease-out);
+}
+@keyframes node-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.node-bar {
+  transform-origin: left;
+  animation: node-bar 900ms linear forwards;
+}
+.node-card {
+  transition: box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out);
+}
+.node-card[data-state="running"] {
+  border-color: var(--success);
+  box-shadow: 0 0 0 1px var(--success), 0 0 28px rgba(0, 208, 132, 0.35);
+}
+.node-card[data-state="done"] {
+  border-color: rgba(0, 208, 132, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wire,
+  .node-bar {
+    animation: none;
+  }
+}
