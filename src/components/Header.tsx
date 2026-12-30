@@ -23,7 +23,8 @@ export function Header() {
             <span className="w-2 h-2 rounded-full bg-secondary"></span>
             Giải pháp AI
           </Link>
-          <Link href="/#dich-vu" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Hệ sinh thái CNTT</Link>
+          <Link href="/#gioi-thieu" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Giới thiệu</Link>
+          <Link href="/#dich-vu" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Dịch vụ</Link>
           {SHOW_VERIFIED_CASES && (
             <Link href="/#du-an" className="text-sm font-bold text-slate-600 hover:text-secondary transition-colors">Dự án</Link>
           )}
@@ -32,7 +33,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-3 md:gap-6">
           <div className="hidden md:flex flex-col text-right">
-            <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">Hotline 24/7</span>
+            <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">Hotline</span>
             <span className="text-lg font-black text-primary leading-none mt-1">0932 685 794</span>
           </div>
           <Link href="/contact" className="hidden sm:block">

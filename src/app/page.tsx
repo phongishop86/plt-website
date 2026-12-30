@@ -10,6 +10,8 @@ import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { NeedCards } from "@/components/NeedCards";
 import { WorkflowGraph } from "@/components/WorkflowGraph";
 import { CapabilityMarquee } from "@/components/CapabilityMarquee";
+import { AboutBlock } from "@/components/AboutBlock";
+import { ServicePillars } from "@/components/ServicePillars";
 import { SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
 import { 
   Monitor, Server, Shield, Cloud, Code, FileDigit, Search, FileText, Wrench, 
@@ -98,7 +100,7 @@ export default function Home() {
               </Link>
               <Link href="#dich-vu">
                 <Button size="lg" variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm px-8 py-6 text-lg rounded-xl h-full font-bold">
-                  Hệ sinh thái CNTT
+                  Xem dịch vụ
                 </Button>
               </Link>
             </div>
@@ -300,147 +302,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT / WHY CHOOSE US */}
-      <section id="gioi-thieu" className="py-section bg-slate-50 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-30"></div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary mb-6 tracking-tight">
-              Đối tác tận tâm,<br className="md:hidden"/> làm việc nghiêm túc
-            </h2>
-            <p className="text-lg text-slate-600">
-              Chúng tôi không phải doanh nghiệp lớn nhất, nhưng cam kết là đối tác phản hồi nhanh nhất và minh bạch nhất với từng khách hàng B2B của mình.
-            </p>
-          </div>
-          <div data-reveal className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: Zap, title: "Phản hồi trong 30 phút", desc: "Yêu cầu tư vấn hoặc báo giá được đội ngũ kỹ thuật phản hồi ngay lập tức." },
-              { icon: Shield, title: "Chính hãng 100%", desc: "Toàn bộ thiết bị có nguồn gốc rõ ràng, đầy đủ CO/CQ, không hàng trôi nổi." },
-              { icon: CheckCircle, title: "Bảo hành 1 đổi 1", desc: "Chính sách bảo hành rõ ràng, hỗ trợ đổi trả cực nhanh khi có lỗi." },
-              { icon: FileText, title: "Giá cả minh bạch", desc: "Báo giá chi tiết từng hạng mục, không phát sinh chi phí ẩn." }
-            ].map((item, idx) => (
-              <div key={idx} className="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 hover:shadow-xl transition-shadow duration-200 ease-out-strong group">
-                <div className="w-14 h-14 bg-blue-50 text-secondary rounded-xl flex items-center justify-center mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
-                  <item.icon className="w-7 h-7" />
-                </div>
-                <h3 className="font-bold text-xl text-primary mb-3">{item.title}</h3>
-                <p className="text-slate-500 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AboutBlock />
 
-      {/* ECOSYSTEM DIAGRAM */}
-      <section id="dich-vu" className="scroll-mt-20 py-section-tight lg:py-section-tight-lg bg-white relative overflow-hidden border-t border-slate-100">
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-primary mb-3 tracking-tight">
-              Hệ sinh thái<br className="md:hidden"/> giải pháp toàn diện
-            </h2>
-            <p className="text-base text-slate-600 max-w-3xl mx-auto">
-              Từ trang bị thiết bị đến vận hành hạ tầng và số hóa quy trình — doanh nghiệp chỉ cần làm việc với một đầu mối liên hệ duy nhất.
-            </p>
-          </div>
-
-          <div className="max-w-6xl mx-auto relative">
-            {/* Center Hub */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
-              <div className="w-28 h-28 md:w-36 md:h-36 relative flex items-center justify-center hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_30px_rgba(6,147,227,0.3)] bg-white rounded-full p-2 border-4 border-slate-50">
-                <img src="/PLT-Logo-VNPT-final.png" alt="PLT Logo Ecosystem" className="w-full h-full object-contain" />
-              </div>
-            </div>
-
-            {/* Left and Right Spokes */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-4 lg:gap-y-4 lg:gap-x-52 relative z-10">
-              
-              {/* LEFT COLUMN */}
-              <div className="flex flex-col gap-4 lg:gap-5">
-                <div className="bg-slate-50 rounded-full shadow-sm border border-slate-200 flex items-center pr-5 overflow-hidden relative group hover:shadow-lg transition-shadow duration-200 ease-out-strong">
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-secondary to-primary flex items-center justify-center flex-shrink-0">
-                    <Bot className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="pl-5 py-2 flex-1">
-                    <h4 className="font-black text-sm xl:whitespace-nowrap text-primary mb-1">Giải pháp AI vận hành CNTT</h4>
-                    <p className="text-xs text-slate-600 hidden md:block xl:whitespace-nowrap">Trợ lý AI tra cứu kỹ thuật & tự động hóa tác nghiệp.</p>
-                  </div>
-                  <div className="hidden lg:block absolute right-0 top-1/2 w-48 h-0.5 bg-gradient-to-r from-transparent to-secondary translate-x-full z-0">
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-secondary shadow-[0_0_10px_var(--secondary)]"></div>
-                  </div>
-                </div>
-
-                <div className="bg-slate-50 rounded-full shadow-sm border border-slate-200 flex items-center pr-5 overflow-hidden relative group hover:shadow-lg transition-shadow duration-200 ease-out-strong">
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-secondary to-primary flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="pl-5 py-2 flex-1">
-                    <h4 className="font-black text-sm xl:whitespace-nowrap text-primary mb-1">Camera giám sát</h4>
-                    <p className="text-xs text-slate-600 hidden md:block xl:whitespace-nowrap">Thi công camera an ninh văn phòng, nhà xưởng.</p>
-                  </div>
-                  <div className="hidden lg:block absolute right-0 top-1/2 w-32 h-0.5 bg-gradient-to-r from-transparent to-secondary translate-x-full z-0">
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-secondary shadow-[0_0_10px_var(--secondary)]"></div>
-                  </div>
-                </div>
-
-                <div className="bg-slate-50 rounded-full shadow-sm border border-slate-200 flex items-center pr-5 overflow-hidden relative group hover:shadow-lg transition-shadow duration-200 ease-out-strong">
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-secondary to-primary flex items-center justify-center flex-shrink-0">
-                    <Laptop className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="pl-5 py-2 flex-1">
-                    <h4 className="font-black text-sm xl:whitespace-nowrap text-primary mb-1">Máy tính & TB văn phòng</h4>
-                    <p className="text-xs text-slate-600 hidden md:block xl:whitespace-nowrap">Cung cấp PC, Laptop, máy in, máy chiếu đồng bộ.</p>
-                  </div>
-                  <div className="hidden lg:block absolute right-0 top-1/2 w-48 h-0.5 bg-gradient-to-r from-transparent to-secondary translate-x-full z-0">
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-secondary shadow-[0_0_10px_var(--secondary)]"></div>
-                  </div>
-                </div>
-              </div>
-
-              {/* RIGHT COLUMN */}
-              <div className="flex flex-col gap-4 lg:gap-5">
-                <div className="bg-slate-50 rounded-full shadow-sm border border-slate-200 flex items-center flex-row-reverse pl-5 overflow-hidden relative group hover:shadow-lg transition-shadow duration-200 ease-out-strong">
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-secondary to-primary flex items-center justify-center flex-shrink-0">
-                    <Server className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="pr-5 py-2 flex-1 text-right">
-                    <h4 className="font-black text-sm xl:whitespace-nowrap text-primary mb-1">Hạ tầng mạng</h4>
-                    <p className="text-xs text-slate-600 hidden md:block xl:whitespace-nowrap">Thiết kế LAN, WiFi, Firewall, Server an toàn.</p>
-                  </div>
-                  <div className="hidden lg:block absolute left-0 top-1/2 w-48 h-0.5 bg-gradient-to-l from-transparent to-secondary -translate-x-full z-0">
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-secondary shadow-[0_0_10px_var(--secondary)]"></div>
-                  </div>
-                </div>
-
-                <div className="bg-slate-50 rounded-full shadow-sm border border-slate-200 flex items-center flex-row-reverse pl-5 overflow-hidden relative group hover:shadow-lg transition-shadow duration-200 ease-out-strong">
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-secondary to-primary flex items-center justify-center flex-shrink-0">
-                    <HeadphonesIcon className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="pr-5 py-2 flex-1 text-right">
-                    <h4 className="font-black text-sm xl:whitespace-nowrap text-primary mb-1">Dịch vụ IT</h4>
-                    <p className="text-xs text-slate-600 hidden md:block xl:whitespace-nowrap">IT Helpdesk, bảo trì định kỳ, xử lý sự cố.</p>
-                  </div>
-                  <div className="hidden lg:block absolute left-0 top-1/2 w-32 h-0.5 bg-gradient-to-l from-transparent to-secondary -translate-x-full z-0">
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-secondary shadow-[0_0_10px_var(--secondary)]"></div>
-                  </div>
-                </div>
-
-                <div className="bg-slate-50 rounded-full shadow-sm border border-slate-200 flex items-center flex-row-reverse pl-5 overflow-hidden relative group hover:shadow-lg transition-shadow duration-200 ease-out-strong">
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-secondary to-primary flex items-center justify-center flex-shrink-0">
-                    <Cloud className="w-7 h-7 text-white" />
-                  </div>
-                  <div className="pr-5 py-2 flex-1 text-right">
-                    <h4 className="font-black text-sm xl:whitespace-nowrap text-primary mb-1">Phần mềm & số hóa</h4>
-                    <p className="text-xs text-slate-600 hidden md:block xl:whitespace-nowrap">Chữ ký số, hóa đơn điện tử, phần mềm quản lý.</p>
-                  </div>
-                  <div className="hidden lg:block absolute left-0 top-1/2 w-48 h-0.5 bg-gradient-to-l from-transparent to-secondary -translate-x-full z-0">
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-secondary shadow-[0_0_10px_var(--secondary)]"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServicePillars />
 
       {/* BẠN ĐANG CẦN GÌ */}
       <section className="bg-white py-section">
@@ -616,7 +480,7 @@ export default function Home() {
                     <HeadphonesIcon className="w-5 h-5 text-secondary" />
                   </div>
                   <div>
-                    <p className="text-xs uppercase tracking-wider font-bold mb-1 opacity-70">Hotline 24/7</p>
+                    <p className="text-xs uppercase tracking-wider font-bold mb-1 opacity-70">Hotline</p>
                     <p className="font-black text-lg text-white">0932 685 794</p>
                   </div>
                 </div>

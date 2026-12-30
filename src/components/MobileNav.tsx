@@ -8,7 +8,7 @@ import { UTILITY_LINKS, SHOW_VERIFIED_CASES } from "@/lib/ecosystem";
 const links = [
   { href: "/", label: "Trang chủ" },
   { href: "/#giai-phap-ai", label: "Giải pháp AI" },
-  { href: "/#dich-vu", label: "Hệ sinh thái CNTT" },
+  { href: "/#dich-vu", label: "Dịch vụ" },
   ...(SHOW_VERIFIED_CASES ? [{ href: "/#du-an", label: "Dự án" }] : []),
   { href: "/contact", label: "Liên hệ" },
 ];
