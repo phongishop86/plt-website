@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { LeadForm } from "@/components/LeadForm";
 import { ContactButton } from "@/components/ContactButton";
@@ -21,42 +20,6 @@ import {
 } from "lucide-react";
 
 export default function Home() {
-  const counterRefs = useRef<(HTMLSpanElement | null)[]>([]);
-
-  useEffect(() => {
-    const animate = (el: HTMLSpanElement) => {
-      const target = parseInt(el.dataset.target || "0", 10);
-      const duration = 1200;
-      const start = performance.now();
-      function tick(now: number) {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(eased * target).toString();
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = target.toString();
-      }
-      requestAnimationFrame(tick);
-    };
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          if (!reduceMotion) animate(entry.target as HTMLSpanElement);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
-
-    counterRefs.current.forEach(c => {
-      if (c) io.observe(c);
-    });
-
-    return () => io.disconnect();
-  }, []);
-
-
-
   return (
     <div className="flex flex-col min-h-screen font-sans">
       <RevealOnScroll />
@@ -125,33 +88,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* COUNTERS STRIP (Dynamic High-Tech look) */}
-      <section className="bg-gradient-to-r from-secondary to-primary py-8 relative z-20 shadow-2xl">
+      {/* DẢI CAM KẾT (không dùng số liệu chưa kiểm chứng) */}
+      <section className="bg-gradient-to-r from-secondary to-primary py-7 relative z-20 shadow-2xl">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-x divide-white/20 text-white">
-            <div className="flex flex-col items-center justify-center">
-              <div className="text-4xl md:text-5xl font-black mb-1 drop-shadow-md tabular-nums">
-                <span className="count" data-target="3" ref={(el) => { if(el) counterRefs.current[0] = el; }}>3</span>+
-              </div>
-              <p className="text-sm font-bold uppercase tracking-wider text-blue-100">Năm Kinh Nghiệm</p>
-            </div>
-            <div className="flex flex-col items-center justify-center">
-              <div className="text-4xl md:text-5xl font-black mb-1 drop-shadow-md tabular-nums">
-                <span className="count" data-target="30" ref={(el) => { if(el) counterRefs.current[1] = el; }}>30</span>+
-              </div>
-              <p className="text-sm font-bold uppercase tracking-wider text-blue-100">Khách Hàng B2B</p>
-            </div>
-            <div className="flex flex-col items-center justify-center">
-              <div className="text-4xl md:text-5xl font-black mb-1 drop-shadow-md tabular-nums">
-                <span className="count" data-target="100" ref={(el) => { if(el) counterRefs.current[2] = el; }}>100</span>+
-              </div>
-              <p className="text-sm font-bold uppercase tracking-wider text-blue-100">Thiết Bị Lắp Đặt</p>
-            </div>
-            <div className="flex flex-col items-center justify-center">
-              <div className="text-4xl md:text-5xl font-black mb-1 drop-shadow-md tabular-nums">24/7</div>
-              <p className="text-sm font-bold uppercase tracking-wider text-blue-100">Hỗ Trợ Kỹ Thuật</p>
-            </div>
-          </div>
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-5 divide-white/20 text-white md:divide-x">
+            {[
+              ["Tư vấn", "theo nhu cầu thực tế"],
+              ["Báo giá", "chi tiết từng hạng mục"],
+              ["Triển khai", "trọn gói, một đầu mối"],
+              ["Hỗ trợ", "sau bàn giao"],
+            ].map(([t, d]) => (
+              <li key={t} className="flex flex-col items-center justify-center text-center">
+                <span className="text-2xl md:text-3xl font-black drop-shadow-md">{t}</span>
+                <span className="mt-1 text-sm font-semibold text-blue-100">{d}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -355,7 +307,7 @@ export default function Home() {
               </div>
               <div className="p-5">
                 <h3 className="font-black text-lg text-primary mb-2 leading-snug">Bảo trì hệ thống máy chủ cho Doanh nghiệp quy mô lớn</h3>
-                <p className="text-slate-600 text-sm mb-4">Quản trị, kiểm tra an toàn định kỳ, tối ưu hóa hiệu năng hệ thống server và bảo đảm tính sẵn sàng cao (High Availability) phục vụ tác nghiệp doanh nghiệp 24/7.</p>
+                <p className="text-slate-600 text-sm mb-4">Quản trị, kiểm tra an toàn định kỳ, tối ưu hóa hiệu năng hệ thống server và bảo đảm tính sẵn sàng cao (High Availability) phục vụ tác nghiệp doanh nghiệp.</p>
                 <div className="text-primary text-sm font-bold flex items-center gap-2 cursor-pointer ">
                   Xem chi tiết <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out-strong group-hover:translate-x-1" />
                 </div>
