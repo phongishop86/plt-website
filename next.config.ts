@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/game", destination: "/game/index.html", permanent: false },
       { source: "/game/bimo", destination: "/game/bimo/index.html", permanent: false },
+      { source: "/game/dua", destination: "/game/dua/index.html", permanent: false },
     ];
   },
 };
