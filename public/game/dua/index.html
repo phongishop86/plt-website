@@ -79,7 +79,7 @@ button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-se
     <div class="set"><span>Đích</span><div class="seg" id="s-goal" role="group" aria-label="Điểm đích"></div></div>
     <div class="set"><span>Cảnh</span><div class="seg" id="s-map" role="group" aria-label="Cảnh"></div></div>
     <div class="go"><button class="big" id="play">Xuất phát</button></div>
-    <p class="ver">Phát Lộc Tech, phatloctech.vn. v1.0, build 20261231-1444</p>
+    <p class="ver">Phát Lộc Tech, phatloctech.vn. v1.0, build 20261231-1627</p>
   </div>
 </section>
 
@@ -146,7 +146,7 @@ const shuffle=a=>{for(let i=a.length;i>1;){const j=R(i--);[a[i],a[j]]=[a[j],a[i]
 /* ===== LƯU TRÊN MÁY ===== */
 const KEY='plt_dua';
 let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const C=Object.assign({two:1,mode:'mon',lv:0,ai:1,spd:1,goal:50,map:'mientay',snd:1,names:['Bé Cọp','Bé Nghé']},D.cfg);
+const C=Object.assign({two:1,mode:'mon',lv:0,ai:1,spd:1,goal:50,map:'mientay',snd:1,names:['Cục Bột','Cục Đất']},D.cfg);
 D.cfg=C;D.stars=D.stars||{};D.photo=D.photo||[null,null];D.played=D.played|0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){return false}};
 
@@ -305,7 +305,7 @@ const opt=(r,p,l)=>l===r.side[p]?r.q.ok:r.q.no;
 function start(){S.tap();fx=[];deck=[];last='';G={rows:[],p:[0,1].map(i=>({s:0,lane:-1,X:MID[i],mood:0,mt:0,at:0,ok:0,n:0,miss:[]})),st:'count',c:3,ct:0,wait:0,age:0};
   $('setup').hidden=true;$('hud').hidden=false;$('q').hidden=true;$('q').className='';layout();heads();
   for(const p of[0,1]){$('c'+p).children[1].textContent=nm(p)}score();pads();$('count').hidden=false;$('count').textContent=3;S.tick()}
-const nm=p=>kind(p)===2?'Máy':(C.names[p].trim()||['Bé Cọp','Bé Nghé'][p]);
+const nm=p=>kind(p)===2?'Máy':(C.names[p].trim()||['Cục Bột','Cục Đất'][p]);
 function score(){for(const p of[0,1]){const e=$('c'+p),v=G.p[p].s;e.children[2].textContent=v;e.lastElementChild.style.setProperty('--w',Math.min(100,v/C.goal*100)+'%')}}
 function pads(){const e=$('pads'),r=G.rows[0];e.className=C.two?'':'one';const ar=l=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${l?'M8 20h22M20 9l11 11-11 11':'M32 20H10M20 9 9 20l11 11'}" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   e.innerHTML=(C.two?[0,1]:[0]).map(p=>[0,1].map(l=>{const o=r&&learn()?opt(r,p,l):null,key=[['A','D'],['←','→']][p][l];return`<button data-p="${p}" data-l="${l}" style="--c:var(--${'ab'[p]})" class="${G.p[p].lane===l?'on':''}" aria-label="${esc(nm(p))} rẽ ${l?'phải':'trái'}">${o?(r.q.pic?`<span class="pic">${ART[o]}</span>`:esc(o)):ar(l)}<small>${key}</small></button>`}).join('')).join('')}
@@ -386,7 +386,7 @@ if(location.pathname.includes('/game/')){$('hub').hidden=false;
   if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
   let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('inst').hidden=false});$('inst').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('inst').hidden=true}}
 
-if(!MAPS[C.map])C.map='mientay';if(!MODE[C.mode])C.mode='mon';if(!Array.isArray(C.names))C.names=['Bé Cọp','Bé Nghé'];
+if(!MAPS[C.map])C.map='mientay';if(!MODE[C.mode])C.mode='mon';if(!Array.isArray(C.names))C.names=['Cục Bột','Cục Đất'];C.names=C.names.map((n,i)=>n===['Bé Cọp','Bé Nghé'][i]?['Cục Bột','Cục Đất'][i]:n); /* máy đã lưu tên mặc định cũ */
 sndText();layout();ui();loadFace(0);loadFace(1);requestAnimationFrame(frame);
 /* cho kiểm thử tự động */
 window.__dua={state:()=>G,ask,cfg:C,opt};

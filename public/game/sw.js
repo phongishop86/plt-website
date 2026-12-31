@@ -1,5 +1,5 @@
 // PLT Logic – service worker: lưu toàn bộ app (kể cả font) để chơi offline
-const CACHE = 'plt-logic-v1.11-20261231-1444';
+const CACHE = 'plt-logic-v1.11-20261231-1627';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './peerjs.min.js', './logo.png',
   './bimo/index.html', './bimo/manifest.json', './bimo/icon-192.png', './bimo/icon-512.png',
   './dua/index.html', './dua/manifest.json', './dua/icon-192.png', './dua/icon-512.png'];
